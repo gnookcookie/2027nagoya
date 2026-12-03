@@ -3,7 +3,6 @@ import { KIND_COLOR } from '../lib/kind'
 import { daysUntil, endOf, fmt, statusOf, toMin, type Now } from '../lib/time'
 import { IconFlag } from './Icons'
 import { photoFor } from '../lib/photos'
-import { PhotoCredit } from './PhotoCredit'
 
 const PX_PER_HOUR = 60
 const MIN_BLOCK = 44
@@ -55,7 +54,6 @@ export function Schedule({ days, day, now, view, onPickDay, onOpen }: Props) {
       {cover && (
         <figure className="cover">
           <img src={cover.src} alt={`${day.day}일차 ${day.title}`} />
-          <PhotoCredit credit={cover.credit} />
         </figure>
       )}
 

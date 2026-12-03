@@ -4,7 +4,6 @@ import { KIND_COLOR } from '../lib/kind'
 import { directionsUrl, viewUrl } from '../lib/links'
 import { IconClose, IconMap, IconNav, IconPin } from './Icons'
 import { photoFor } from '../lib/photos'
-import { PhotoCredit } from './PhotoCredit'
 
 interface Props {
   event: TripEvent | null
@@ -58,7 +57,6 @@ export function PlaceSheet({ event, onClose, onShowOnMap }: Props) {
         {photo && (
           <figure className="sheet-photo">
             <img src={photo.src} alt={e.title} />
-            <PhotoCredit credit={photo.credit} />
           </figure>
         )}
         <div className="sheet-top" style={{ background: c.bg }}>
@@ -123,8 +121,8 @@ export function PlaceSheet({ event, onClose, onShowOnMap }: Props) {
           )}
 
           {photoQuery && (
-            <a className="link-btn" href={`https://www.google.com/search?tbm=isch&q=${encodeURIComponent(photoQuery)}`} target="_blank" rel="noreferrer">
-              사진 더 보기 (구글 이미지)
+            <a className="link-btn" href={viewUrl({ name: e.title, ja: photoQuery })} target="_blank" rel="noreferrer">
+              구글 지도에서 사진 보기
             </a>
           )}
 
