@@ -494,10 +494,10 @@
           }
         },
         {
-          "id": "d9-05", "start": "10:00", "end": "11:00", "title": "면세 구역 · 게이트 대기", "kind": "쇼핑", "mode": "함께", "who": "owner"
+          "id": "d9-05", "start": "10:00", "end": "11:00", "title": "면세 구역 · 탑승 대기", "kind": "쇼핑", "mode": "함께", "who": "owner"
         },
         {
-          "id": "d9-06", "start": "11:00", "title": "귀국편 출발", "kind": "이동", "mode": "함께", "who": "owner"
+          "id": "d9-06", "start": "11:25", "title": "귀국편 출발 · 진에어 LJ732", "kind": "이동", "mode": "함께", "who": "owner"
         },
         {
           "id": "d9-07", "slot": "오전", "title": "체크아웃 후 자유", "kind": "숙소", "mode": "자유", "who": "group",
