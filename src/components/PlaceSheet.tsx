@@ -91,8 +91,9 @@ export function PlaceSheet({ event, onClose, onShowOnMap }: Props) {
               <span className="row-label" style={{ background: '#EEF1F7', color: '#374151', alignSelf: 'flex-start' }}>
                 {e.kind === '식사' ? '후보' : '둘러볼 곳'}
               </span>
-              {e.options.map((o) => (
+              {e.options.map((o, i) => (
                 <div key={o.name} className="opt">
+                  {photoFor(`${e.id}-opt-${i}`) && <img className="opt-thumb" src={photoFor(`${e.id}-opt-${i}`)!.src} alt="" loading="lazy" />}
                   <div className="opt-text">
                     <strong>{o.name}</strong>
                     {o.note && <span>{o.note}</span>}
