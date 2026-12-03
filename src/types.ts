@@ -51,6 +51,8 @@ export interface Day {
   segment: Segment
   title: string
   base: string
+  /** 날짜 대표 사진으로 쓸 일정 ID */
+  cover?: string
   events: TripEvent[]
 }
 

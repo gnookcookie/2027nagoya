@@ -3,6 +3,8 @@ import type { TripEvent } from '../types'
 import { KIND_COLOR } from '../lib/kind'
 import { directionsUrl, viewUrl } from '../lib/links'
 import { IconClose, IconMap, IconNav, IconPin } from './Icons'
+import { photoFor } from '../lib/photos'
+import { PhotoCredit } from './PhotoCredit'
 
 interface Props {
   event: TripEvent | null
@@ -24,6 +26,8 @@ export function PlaceSheet({ event, onClose, onShowOnMap }: Props) {
   const e = shown
   if (!e) return null
   const c = KIND_COLOR[e.kind]
+  const photo = photoFor(e.id)
+  const photoQuery = e.place?.ja ?? e.options?.find((o) => o.ja)?.ja
 
   const down = (ev: React.PointerEvent) => {
     startY.current = ev.clientY
@@ -51,6 +55,12 @@ export function PlaceSheet({ event, onClose, onShowOnMap }: Props) {
         <div className="sheet-handle" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
           <span />
         </div>
+        {photo && (
+          <figure className="sheet-photo">
+            <img src={photo.src} alt={e.title} />
+            <PhotoCredit credit={photo.credit} />
+          </figure>
+        )}
         <div className="sheet-top" style={{ background: c.bg }}>
           <div>
             <span className="sheet-kind" style={{ color: c.ink }}>
@@ -110,6 +120,12 @@ export function PlaceSheet({ event, onClose, onShowOnMap }: Props) {
               <span className="row-label" style={{ background: '#EEF1F7', color: '#374151' }}>시간</span>
               <p className="muted">{e.info.hours}</p>
             </div>
+          )}
+
+          {photoQuery && (
+            <a className="link-btn" href={`https://www.google.com/search?tbm=isch&q=${encodeURIComponent(photoQuery)}`} target="_blank" rel="noreferrer">
+              사진 더 보기 (구글 이미지)
+            </a>
           )}
 
           {e.place && (

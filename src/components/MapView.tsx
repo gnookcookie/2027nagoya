@@ -5,6 +5,7 @@ import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 import type { Day, TripEvent } from '../types'
 import { KIND_COLOR } from '../lib/kind'
 import { IconTarget } from './Icons'
+import { photoFor } from '../lib/photos'
 
 maplibregl.setWorkerUrl(workerUrl)
 
@@ -180,6 +181,7 @@ export function MapView({ day, focusId, onOpen, onFocus }: Props) {
               <div className="mcard-head">
                 <span className={`mnum${e.meetup ? ' meet' : ''}`}>{i + 1}</span>
                 <strong>{e.title}</strong>
+                {photoFor(e.id) && <img className="mthumb" src={photoFor(e.id)!.src} alt="" />}
               </div>
               <span className="mcard-time" style={{ color: c.ink }}>
                 {e.start}{e.end ? ` – ${e.end}` : ''}{e.meetup ? ' · 집합' : e.mode === '분산' ? ' · 각자' : ''}

@@ -10,7 +10,7 @@
   ],
   "days": [
     {
-      "day": 1, "date": "2027-01-20", "weekday": "수", "segment": "단독", "title": "고베 입국 & 로컬 미식", "base": "고베 산노미야",
+      "day": 1, "date": "2027-01-20", "weekday": "수", "segment": "단독", "title": "고베 입국 & 로컬 미식", "base": "고베 산노미야", "cover": "d1-06",
       "events": [
         {
           "id": "d1-01", "start": "10:00", "end": "11:15", "title": "간사이 국제공항 도착", "kind": "이동", "mode": "함께",
@@ -75,7 +75,7 @@
       ]
     },
     {
-      "day": 2, "date": "2027-01-21", "weekday": "목", "segment": "단독", "title": "고베규 런치 → 교토", "base": "교토역",
+      "day": 2, "date": "2027-01-21", "weekday": "목", "segment": "단독", "title": "고베규 런치 → 교토", "base": "교토역", "cover": "d2-07",
       "events": [
         {
           "id": "d2-01", "start": "10:00", "end": "10:30", "title": "체크아웃 · 짐 보관", "kind": "숙소", "mode": "함께",
@@ -129,7 +129,7 @@
       ]
     },
     {
-      "day": 3, "date": "2027-01-22", "weekday": "금", "segment": "단독", "title": "아라시야마 · 난젠지", "base": "교토역",
+      "day": 3, "date": "2027-01-22", "weekday": "금", "segment": "단독", "title": "아라시야마 · 난젠지", "base": "교토역", "cover": "d3-02",
       "events": [
         {
           "id": "d3-01", "start": "08:30", "end": "08:50", "title": "JR 사가노선 → 사가아라시야마", "kind": "이동", "mode": "함께",
@@ -188,7 +188,7 @@
       ]
     },
     {
-      "day": 4, "date": "2027-01-23", "weekday": "토", "segment": "단독", "title": "나고야 이동 & 매장 답사", "base": "나고야역",
+      "day": 4, "date": "2027-01-23", "weekday": "토", "segment": "단독", "title": "나고야 이동 & 매장 답사", "base": "나고야역", "cover": "d4-02",
       "events": [
         {
           "id": "d4-01", "start": "09:30", "end": "10:15", "title": "체크아웃 · 교토역", "kind": "숙소", "mode": "함께",
@@ -242,7 +242,7 @@
       ]
     },
     {
-      "day": 5, "date": "2027-01-24", "weekday": "일", "segment": "합류", "title": "합류 · 렌터카 · 게로 온천", "base": "게로 온천",
+      "day": 5, "date": "2027-01-24", "weekday": "일", "segment": "합류", "title": "합류 · 렌터카 · 게로 온천", "base": "게로 온천", "cover": "d5-06",
       "events": [
         {
           "id": "d5-01", "slot": "오전", "title": "일행 츄부공항 입국 → 나고야역", "kind": "이동", "mode": "함께", "who": "group",
@@ -299,7 +299,7 @@
       ]
     },
     {
-      "day": 6, "date": "2027-01-25", "weekday": "월", "segment": "단체", "title": "게로 → 야바초", "base": "야바초·사카에",
+      "day": 6, "date": "2027-01-25", "weekday": "월", "segment": "단체", "title": "게로 → 야바초", "base": "야바초·사카에", "cover": "d6-08",
       "events": [
         {
           "id": "d6-01", "start": "08:00", "end": "09:30", "title": "아침 노천온천 & 조식", "kind": "온천", "mode": "함께"
@@ -357,7 +357,7 @@
       ]
     },
     {
-      "day": 7, "date": "2027-01-26", "weekday": "화", "segment": "단체·분산", "title": "나가시마 데이", "base": "야바초·사카에",
+      "day": 7, "date": "2027-01-26", "weekday": "화", "segment": "단체·분산", "title": "나가시마 데이", "base": "야바초·사카에", "cover": "d7-03",
       "events": [
         {
           "id": "d7-01", "slot": "아침", "title": "코메다 커피 또는 편의점", "kind": "식사", "mode": "자유",
@@ -418,7 +418,7 @@
       ]
     },
     {
-      "day": 8, "date": "2027-01-27", "weekday": "수", "segment": "단체·분산", "title": "히츠마부시 & 시내 쇼핑", "base": "야바초·사카에",
+      "day": 8, "date": "2027-01-27", "weekday": "수", "segment": "단체·분산", "title": "히츠마부시 & 시내 쇼핑", "base": "야바초·사카에", "cover": "d8-02",
       "events": [
         {
           "id": "d8-01", "slot": "아침", "title": "코메다 커피 또는 편의점", "kind": "식사", "mode": "자유",
@@ -469,7 +469,7 @@
       ]
     },
     {
-      "day": 9, "date": "2027-01-28", "weekday": "목", "segment": "개별 귀국", "title": "귀국", "base": "츄부국제공항",
+      "day": 9, "date": "2027-01-28", "weekday": "목", "segment": "개별 귀국", "title": "귀국", "base": "츄부국제공항", "cover": "d9-04",
       "events": [
         {
           "id": "d9-01", "start": "07:15", "end": "07:25", "title": "먼저 체크아웃", "kind": "숙소", "mode": "함께", "who": "owner",

@@ -29,7 +29,7 @@ export default defineConfig({
       },
       workbox: {
         // 앱 화면과 일정 데이터는 설치 시 미리 저장해 오프라인에서도 열린다.
-        globPatterns: ['**/*.{js,css,html,png,svg,json}'],
+        globPatterns: ['**/*.{js,css,html,png,svg,json,webp,jpg,jpeg}'],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         runtimeCaching: [
           {
