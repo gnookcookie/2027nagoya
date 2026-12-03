@@ -66,7 +66,7 @@ export default function App() {
     <div className="app">
       <main className={`main ${tab === 'map' ? 'full' : tab === 'money' ? 'money' : ''}`}>
         {tab === 'schedule' && (
-          <Schedule days={days} day={day} now={now} view={view} flights={flights} members={trip.members} onPickDay={setDayNo} onOpen={setSheet} />
+          <Schedule days={days} day={day} now={now} view={view} flights={flights} members={trip.members} me={me} onPickDay={setDayNo} onOpen={setSheet} />
         )}
         {tab === 'map' && (
           <Suspense fallback={<div className="map-loading">지도 불러오는 중…</div>}>
@@ -75,7 +75,7 @@ export default function App() {
         )}
         {tab === 'money' && <MoneyTab members={trip.members} flights={allFlights} me={me} onPickMe={pickMe} toast={toast} />}
         {tab === 'info' && (
-          <InfoTab info={info} flights={flights} members={trip.members} view={view} groupFromDay={trip.groupFromDay} day9={trip.days.find((d) => d.day === 9)} toast={toast} />
+          <InfoTab info={info} flights={flights} members={trip.members} me={me} view={view} groupFromDay={trip.groupFromDay} day9={trip.days.find((d) => d.day === 9)} toast={toast} />
         )}
       </main>
       <TabBar tab={tab} onChange={setTab} />

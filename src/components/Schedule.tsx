@@ -1,5 +1,6 @@
 import type { Day, Flight, Member, TripEvent } from '../types'
 import { FlightCard } from './FlightCard'
+import { groupFlights } from '../lib/flights'
 import { KIND_COLOR } from '../lib/kind'
 import { daysUntil, endOf, fmt, statusOf, toMin, type Now } from '../lib/time'
 import { IconFlag } from './Icons'
@@ -15,11 +16,12 @@ interface Props {
   view: 'owner' | 'group'
   flights: Flight[]
   members: Member[]
+  me: string | null
   onPickDay: (d: number) => void
   onOpen: (e: TripEvent) => void
 }
 
-export function Schedule({ days, day, now, view, flights, members, onPickDay, onOpen }: Props) {
+export function Schedule({ days, day, now, view, flights, members, me, onPickDay, onOpen }: Props) {
   const st = statusOf(day, now)
   const dday = daysUntil(now, days[0].date)
   const loose = day.events.filter((e) => !e.start)
@@ -116,8 +118,8 @@ export function Schedule({ days, day, now, view, flights, members, onPickDay, on
 
       {flights.some((f) => f.date === day.date) && (
         <section className="day-flights" aria-label="이날 항공편">
-          {flights.filter((f) => f.date === day.date).sort((a, b) => (a.dep ?? a.slot ?? '').localeCompare(b.dep ?? b.slot ?? '')).map((f) => (
-            <FlightCard key={f.member + f.dir} f={f} members={members} compact />
+          {groupFlights(flights.filter((f) => f.date === day.date)).map((g) => (
+            <FlightCard key={g.key} g={g} members={members} me={me} />
           ))}
         </section>
       )}
