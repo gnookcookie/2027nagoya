@@ -10,7 +10,7 @@ export function FlightCard({ g, members, me }: { g: FlightGroup; members: Member
     <>
       <div className="fl-top">
         <span className="fl-who">{names(g.members, members)} · {g.dir === 'out' ? '도착' : '출발'}</span>
-        {!g.confirmed && <span className="fl-tag">{g.guess ? '추정' : '예정'}</span>}
+        {!g.confirmed && <span className="fl-tag">예정</span>}
       </div>
       <div className="fl-main">
         <div className="fl-end">
@@ -56,7 +56,7 @@ export function FlightList({ groups, members, me }: { groups: FlightGroup[]; mem
                     <div className="fl-row-top">
                       <span className="fl-code">{g.code ?? '편명 미정'}</span>
                       <span className="fl-time">{g.dep ?? g.slot ?? ''} → {g.arr ?? ''}</span>
-                      {!g.confirmed && <span className="fl-tag">{g.guess ? '추정' : '예정'}</span>}
+                      {!g.confirmed && <span className="fl-tag">예정</span>}
                     </div>
                     <span className="fl-route">{g.from} → {g.to}</span>
                     <div className="fl-names">

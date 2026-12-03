@@ -34,7 +34,7 @@ export function InfoTab({ info, flights, members, me, view, groupFromDay, day9, 
       <section className="sec">
         <h2>항공편</h2>
         <FlightList groups={groupFlights(flights)} members={members} me={me} />
-        <p className="muted small">편명을 누르면 실시간 운항 정보가 열려요. '예정'은 최근 운항 기록 기준 시각, '추정'은 시간대로 짐작한 편이에요.</p>
+        <p className="muted small">편명을 누르면 실시간 운항 정보가 열려요. '예정'은 e티켓으로 확인하기 전 시각이에요.</p>
       </section>
 
       <section className="sec">

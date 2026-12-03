@@ -14,7 +14,6 @@ export function groupFlights(flights: Flight[]): FlightGroup[] {
     if (g) {
       g.members.push(f.member)
       g.confirmed = g.confirmed && f.confirmed
-      g.guess = g.guess || f.guess
     } else {
       const { member, ...rest } = f
       map.set(key, { ...rest, members: [member], key })

@@ -83,8 +83,7 @@
       "to": "나고야 센트레아",
       "dep": "07:30",
       "arr": "09:30",
-      "confirmed": false,
-      "guess": true
+      "confirmed": false
     },
     {
       "member": "c",
@@ -96,8 +95,7 @@
       "to": "인천",
       "dep": "18:30",
       "arr": "20:55",
-      "confirmed": false,
-      "guess": true
+      "confirmed": false
     },
     {
       "member": "d",
@@ -109,8 +107,7 @@
       "to": "나고야 센트레아",
       "dep": "08:40",
       "arr": "10:10",
-      "confirmed": false,
-      "guess": true
+      "confirmed": false
     },
     {
       "member": "d",

@@ -108,6 +108,4 @@ export interface Flight {
   slot?: string
   /** e티켓으로 확인했으면 true */
   confirmed: boolean
-  /** 항공사를 듣지 못해 노선·시간대로 짐작한 편 */
-  guess?: boolean
 }
