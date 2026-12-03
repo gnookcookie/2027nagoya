@@ -1,4 +1,5 @@
-import type { Day, TripEvent } from '../types'
+import type { Day, Flight, Member, TripEvent } from '../types'
+import { FlightCard } from './FlightCard'
 import { KIND_COLOR } from '../lib/kind'
 import { daysUntil, endOf, fmt, statusOf, toMin, type Now } from '../lib/time'
 import { IconFlag } from './Icons'
@@ -12,11 +13,13 @@ interface Props {
   day: Day
   now: Now
   view: 'owner' | 'group'
+  flights: Flight[]
+  members: Member[]
   onPickDay: (d: number) => void
   onOpen: (e: TripEvent) => void
 }
 
-export function Schedule({ days, day, now, view, onPickDay, onOpen }: Props) {
+export function Schedule({ days, day, now, view, flights, members, onPickDay, onOpen }: Props) {
   const st = statusOf(day, now)
   const dday = daysUntil(now, days[0].date)
   const loose = day.events.filter((e) => !e.start)
@@ -110,6 +113,14 @@ export function Schedule({ days, day, now, view, onPickDay, onOpen }: Props) {
           )}
         </div>
       </section>
+
+      {flights.some((f) => f.date === day.date) && (
+        <section className="day-flights" aria-label="이날 항공편">
+          {flights.filter((f) => f.date === day.date).sort((a, b) => (a.dep ?? a.slot ?? '').localeCompare(b.dep ?? b.slot ?? '')).map((f) => (
+            <FlightCard key={f.member + f.dir} f={f} members={members} compact />
+          ))}
+        </section>
+      )}
 
       {day.events.length === 0 ? (
         <p className="empty">이날은 아직 일정이 없어요.</p>

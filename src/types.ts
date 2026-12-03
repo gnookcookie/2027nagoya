@@ -93,3 +93,21 @@ export interface Info {
   taxRefund: string[]
   links: { label: string; url: string; note?: string }[]
 }
+
+export interface Flight {
+  member: string
+  dir: 'out' | 'back'
+  date: string
+  airline?: string
+  code?: string
+  from: string
+  to: string
+  dep?: string
+  arr?: string
+  /** 시각을 모를 때 '오전'·'오후' */
+  slot?: string
+  /** e티켓으로 확인했으면 true */
+  confirmed: boolean
+  /** 항공사를 듣지 못해 노선·시간대로 짐작한 편 */
+  guess?: boolean
+}

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import type { Member } from '../types'
+import type { Flight, Member } from '../types'
 import {
   addExpense, arrive, balances, cachedLedger, deleteExpense, isShared, loadLedger, settle, unarrive, yen,
   type Expense, type Ledger,
@@ -9,17 +9,23 @@ import { IconClose } from './Icons'
 
 interface Props {
   members: Member[]
+  flights: Flight[]
   me: string | null
   onPickMe: (id: string) => void
   toast: (msg: string) => void
 }
 
-export function MoneyTab({ members, me, onPickMe, toast }: Props) {
+export function MoneyTab({ members, flights, me, onPickMe, toast }: Props) {
   const [ledger, setLedger] = useState<Ledger>(cachedLedger)
   const [syncing, setSyncing] = useState(false)
   const [syncedAt, setSyncedAt] = useState<Date | null>(null)
   const [adding, setAdding] = useState(false)
   const name = (id: string) => members.find((m) => m.id === id)?.name ?? id
+  const arrLabel = (id: string) => {
+    const f = flights.find((x) => x.member === id && x.dir === 'out')
+    if (!f) return '대기'
+    return `${Number(f.date.slice(5, 7))}/${Number(f.date.slice(8))} ${f.arr ?? f.slot ?? ''} 도착`
+  }
 
   const refresh = useCallback(async () => {
     setSyncing(true)
@@ -98,7 +104,7 @@ export function MoneyTab({ members, me, onPickMe, toast }: Props) {
               <div key={m.id} className={`arr ${a ? 'done' : ''} ${m.id === me ? 'me' : ''}`}>
                 <span className="arr-dot" aria-hidden="true">{a ? '✓' : ''}</span>
                 <strong>{m.name}</strong>
-                <span className="small">{a ? new Date(a.at).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '대기'}</span>
+                <span className="small">{a ? new Date(a.at).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : arrLabel(m.id)}</span>
               </div>
             )
           })}

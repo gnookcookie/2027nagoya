@@ -1,0 +1,15 @@
+{
+  "note": "예정 시각은 2026년 운항 기록 기준. 2027년 1월 실제 시각은 e티켓으로 확인 후 confirmed: true",
+  "flights": [
+    { "member": "me", "dir": "out", "date": "2027-01-20", "airline": "진에어", "code": "LJ611", "from": "부산 김해", "to": "오사카 간사이", "dep": "08:35", "arr": "10:00", "confirmed": false },
+    { "member": "me", "dir": "back", "date": "2027-01-28", "airline": "진에어", "code": "LJ732", "from": "나고야 센트레아", "to": "부산 김해", "dep": "11:25", "arr": "12:55", "confirmed": false },
+    { "member": "a", "dir": "out", "date": "2027-01-25", "airline": "대한항공", "code": "KE2133", "from": "부산 김해", "to": "나고야 센트레아", "dep": "12:55", "arr": "14:20", "confirmed": false, "guess": true },
+    { "member": "a", "dir": "back", "date": "2027-01-28", "airline": "대한항공", "code": "KE2134", "from": "나고야 센트레아", "to": "부산 김해", "dep": "15:20", "arr": "17:00", "confirmed": false, "guess": true },
+    { "member": "b", "dir": "out", "date": "2027-01-23", "airline": "대한항공", "code": "KE2133", "from": "부산 김해", "to": "나고야 센트레아", "dep": "12:55", "arr": "14:20", "confirmed": false },
+    { "member": "b", "dir": "back", "date": "2027-01-28", "airline": "대한항공", "code": "KE2134", "from": "나고야 센트레아", "to": "부산 김해", "dep": "15:20", "arr": "17:00", "confirmed": false },
+    { "member": "c", "dir": "out", "date": "2027-01-24", "from": "서울", "to": "나고야 센트레아", "slot": "오전", "confirmed": false },
+    { "member": "c", "dir": "back", "date": "2027-01-28", "from": "나고야 센트레아", "to": "서울", "slot": "오후", "confirmed": false },
+    { "member": "d", "dir": "out", "date": "2027-01-24", "airline": "진에어", "code": "LJ731", "from": "부산 김해", "to": "나고야 센트레아", "dep": "08:40", "arr": "10:10", "confirmed": false, "guess": true },
+    { "member": "d", "dir": "back", "date": "2027-01-28", "airline": "대한항공", "code": "KE2134", "from": "나고야 센트레아", "to": "부산 김해", "dep": "15:20", "arr": "17:00", "confirmed": false }
+  ]
+}

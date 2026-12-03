@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react'
-import type { Day, Info } from '../types'
+import type { Day, Flight, Info, Member } from '../types'
+import { FlightCard } from './FlightCard'
 import { directionsUrl, viewUrl } from '../lib/links'
 import { copyText } from '../lib/copy'
 import { IconMap, IconNav } from './Icons'
 
 interface Props {
   info: Info
+  flights: Flight[]
+  members: Member[]
   view: 'owner' | 'group'
   groupFromDay: number
   day9?: Day
@@ -14,7 +17,7 @@ interface Props {
 
 const MEMO_KEY = 'trip.memo'
 
-export function InfoTab({ info, view, groupFromDay, day9, toast }: Props) {
+export function InfoTab({ info, flights, members, view, groupFromDay, day9, toast }: Props) {
   const fromDay = view === 'group' ? groupFromDay : 1
   const hotels = info.hotels.filter((h) => h.fromDay >= fromDay)
   const transports = info.transports.filter((t) => t.day >= fromDay && !(view === 'group' && t.title.includes('(본인)')))
@@ -25,6 +28,16 @@ export function InfoTab({ info, view, groupFromDay, day9, toast }: Props) {
   return (
     <div className="screen">
       <h1 className="tab-title">교통 · 숙소</h1>
+
+      <section className="sec">
+        <h2>항공편</h2>
+        {members.map((m) => {
+          const fs = flights.filter((f) => f.member === m.id)
+          if (!fs.length) return null
+          return <div key={m.id} className="fl-pair">{fs.map((f) => <FlightCard key={f.dir} f={f} members={members} />)}</div>
+        })}
+        <p className="muted small">'예정'은 지금 운항 기록 기준 시각, '추정'은 노선과 시간대로 짐작한 편이에요. e티켓으로 확인되면 바뀝니다.</p>
+      </section>
 
       <section className="sec">
         <h2>숙소</h2>
