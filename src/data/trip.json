@@ -2,11 +2,11 @@
   "title": "고베 · 교토 · 나고야 · 게로 8박 9일",
   "groupFromDay": 5,
   "members": [
-    { "id": "me", "name": "나" },
-    { "id": "a", "name": "친구 A" },
-    { "id": "b", "name": "친구 B" },
-    { "id": "c", "name": "친구 C" },
-    { "id": "d", "name": "친구 D" }
+    { "id": "me", "name": "진욱" },
+    { "id": "a", "name": "건욱" },
+    { "id": "b", "name": "지현" },
+    { "id": "c", "name": "라온" },
+    { "id": "d", "name": "유현" }
   ],
   "days": [
     {
