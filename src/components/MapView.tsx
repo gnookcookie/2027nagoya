@@ -40,7 +40,17 @@ export function MapView({ day, focusId, onOpen, onFocus }: Props) {
   const meMarker = useRef<maplibregl.Marker | null>(null)
   const watchId = useRef<number | null>(null)
   const [locating, setLocating] = useState(false)
-  const stops = useMemo(() => day.events.filter((e) => e.place), [day])
+  // 좌표가 있는 장소만, 같은 자리는 한 번만
+  const stops = useMemo(() => {
+    const seen = new Set<string>()
+    return day.events.filter((e) => {
+      if (e.place?.lat == null || e.place.lng == null) return false
+      const k = `${e.place.lat},${e.place.lng}`
+      if (seen.has(k)) return false
+      seen.add(k)
+      return true
+    })
+  }, [day])
 
   // 지도 만들기
   useEffect(() => {
@@ -69,7 +79,7 @@ export function MapView({ day, focusId, onOpen, onFocus }: Props) {
     markers.current.forEach((el) => el.remove())
     markers.current.clear()
 
-    const coords = stops.map((e) => [e.place!.lng, e.place!.lat] as [number, number])
+    const coords = stops.map((e) => [e.place!.lng!, e.place!.lat!] as [number, number])
     stops.forEach((e, i) => {
       const el = document.createElement('button')
       el.className = `pin${e.meetup ? ' meet' : ''}`
@@ -85,7 +95,10 @@ export function MapView({ day, focusId, onOpen, onFocus }: Props) {
     })
 
     const draw = () => {
-      const data: maplibregl.GeoJSONSourceSpecification['data'] = { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: coords } }
+      const data: maplibregl.GeoJSONSourceSpecification['data'] =
+        coords.length > 1
+          ? { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: coords } }
+          : { type: 'FeatureCollection', features: [] }
       const src = m.getSource('route') as maplibregl.GeoJSONSource | undefined
       if (src) src.setData(data)
       else {
@@ -107,7 +120,7 @@ export function MapView({ day, focusId, onOpen, onFocus }: Props) {
     markers.current.forEach((el, id) => el.classList.toggle('on', id === focusId))
     const e = stops.find((s) => s.id === focusId)
     if (e && map.current) {
-      map.current.easeTo({ center: [e.place!.lng, e.place!.lat], zoom: Math.max(map.current.getZoom(), 13), padding: { top: 60, bottom: 240, left: 0, right: 0 }, duration: 600 })
+      map.current.easeTo({ center: [e.place!.lng!, e.place!.lat!], zoom: Math.max(map.current.getZoom(), 13), padding: { top: 60, bottom: 240, left: 0, right: 0 }, duration: 600 })
       document.getElementById(`card-${e.id}`)?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' })
     }
   }, [focusId, stops])
@@ -153,7 +166,7 @@ export function MapView({ day, focusId, onOpen, onFocus }: Props) {
         </button>
       </div>
       <div className="map-cards">
-        {stops.length === 0 && <div className="mcard empty-card">이날은 아직 장소가 없어요</div>}
+        {stops.length === 0 && <div className="mcard empty-card">이날은 지도에 찍을 장소가 없어요</div>}
         {stops.map((e, i) => {
           const c = KIND_COLOR[e.kind]
           return (
@@ -166,7 +179,7 @@ export function MapView({ day, focusId, onOpen, onFocus }: Props) {
             >
               <div className="mcard-head">
                 <span className={`mnum${e.meetup ? ' meet' : ''}`}>{i + 1}</span>
-                <strong>{e.place!.name.replace('미쓰이 아울렛 파크 ', '')}</strong>
+                <strong>{e.title}</strong>
               </div>
               <span className="mcard-time" style={{ color: c.ink }}>
                 {e.start}{e.end ? ` – ${e.end}` : ''}{e.meetup ? ' · 집합' : e.mode === '분산' ? ' · 각자' : ''}

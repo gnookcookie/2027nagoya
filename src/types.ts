@@ -4,12 +4,20 @@ export type Segment = '단독' | '합류' | '단체' | '단체·분산' | '개�
 
 export interface Place {
   name: string
-  /** 구글 지도 검색에 쓰는 현지 이름 */
+  /** 구글 지도 검색·길찾기에 쓰는 현지 이름 */
   ja?: string
-  lat: number
-  lng: number
-  /** true면 좌표가 대략값이라 확인 필요 */
+  /** 좌표가 있으면 동선 지도에 핀이 찍힌다 */
+  lat?: number
+  lng?: number
+  /** true면 좌표가 대략값 */
   approx?: boolean
+}
+
+/** 후보 가게·장소 */
+export interface Option {
+  name: string
+  ja?: string
+  note?: string
 }
 
 export interface TripEvent {
@@ -23,9 +31,10 @@ export interface TripEvent {
   kind: Kind
   mode: Mode
   meetup?: boolean
+  /** 'owner'면 본인 화면에만, 'group'이면 일행 일정(본인 화면에선 '일행' 표시) */
+  who?: 'owner' | 'group'
   place?: Place
-  /** 후보가 여러 곳일 때 */
-  options?: string[]
+  options?: Option[]
   move?: { by: string; duration?: string }
   info?: {
     summary?: string
@@ -45,9 +54,40 @@ export interface Day {
   events: TripEvent[]
 }
 
+export interface Member {
+  id: string
+  name: string
+}
+
 export interface Trip {
   title: string
   /** 이 일차부터 일행 화면에 보인다 */
   groupFromDay: number
+  members: Member[]
   days: Day[]
+}
+
+export interface Hotel {
+  dates: string
+  nights: string
+  name: string
+  ja?: string
+  area: string
+  fromDay: number
+  note?: string
+}
+
+export interface Transport {
+  day: number
+  title: string
+  detail: string
+  tips?: string[]
+}
+
+export interface Info {
+  hotels: Hotel[]
+  transports: Transport[]
+  rentcar: { period: string; checklist: string[]; tips: string[] }
+  taxRefund: string[]
+  links: { label: string; url: string; note?: string }[]
 }

@@ -5,7 +5,7 @@ export type Tab = 'schedule' | 'map' | 'money' | 'info'
 const TABS: { id: Tab; label: string; Icon: () => React.JSX.Element }[] = [
   { id: 'schedule', label: '일정', Icon: IconBlocks },
   { id: 'map', label: '지도', Icon: IconMap },
-  { id: 'money', label: '정산', Icon: IconWallet },
+  { id: 'money', label: '정산·입국', Icon: IconWallet },
   { id: 'info', label: '교통·숙소', Icon: IconInfo },
 ]
 

@@ -4,17 +4,18 @@ import { daysUntil, endOf, fmt, statusOf, toMin, type Now } from '../lib/time'
 import { IconFlag } from './Icons'
 
 const PX_PER_HOUR = 60
-const MIN_BLOCK = 46
+const MIN_BLOCK = 44
 
 interface Props {
   days: Day[]
   day: Day
   now: Now
+  view: 'owner' | 'group'
   onPickDay: (d: number) => void
   onOpen: (e: TripEvent) => void
 }
 
-export function Schedule({ days, day, now, onPickDay, onOpen }: Props) {
+export function Schedule({ days, day, now, view, onPickDay, onOpen }: Props) {
   const st = statusOf(day, now)
   const dday = daysUntil(now, days[0].date)
   const loose = day.events.filter((e) => !e.start)
@@ -77,7 +78,15 @@ export function Schedule({ days, day, now, onPickDay, onOpen }: Props) {
           )}
         </div>
         <div className="tile tile-meet">
-          <span className="tile-label">다음 집합</span>
+          {day.segment === '단독' ? (
+            <>
+              <span className="tile-label">오늘 묵는 곳</span>
+              <strong>{day.base}</strong>
+              <span>혼자 다니는 날</span>
+            </>
+          ) : (
+          <>
+          <span className="tile-label">{st.nextMeetup && st.nextMeetup === st.current ? '지금 집합' : '다음 집합'}</span>
           {st.nextMeetup ? (
             <>
               <strong className="big">{st.nextMeetup.start}</strong>
@@ -89,11 +98,13 @@ export function Schedule({ days, day, now, onPickDay, onOpen }: Props) {
               <span>각자 자유</span>
             </>
           )}
+          </>
+          )}
         </div>
       </section>
 
       {day.events.length === 0 ? (
-        <p className="empty">시제품에는 7일차만 들어 있어요. 나머지 날은 곧 채워집니다.</p>
+        <p className="empty">이날은 아직 일정이 없어요.</p>
       ) : (
         <>
           {loose.length > 0 && (
@@ -101,6 +112,7 @@ export function Schedule({ days, day, now, onPickDay, onOpen }: Props) {
               {loose.map((e) => (
                 <button key={e.id} className="loose-chip" onClick={() => onOpen(e)}>
                   <b>{e.slot}</b> {e.title}
+                  {view === 'owner' && e.who === 'group' && <em className="who">일행</em>}
                 </button>
               ))}
             </div>
@@ -121,16 +133,24 @@ function TimeBlocks({ events, now, currentId, onOpen }: { events: TripEvent[]; n
   const hours = Array.from({ length: endH - startH + 1 }, (_, i) => startH + i)
   const nowY = now && now.minutes >= startH * 60 && now.minutes <= endH * 60 ? y(now.minutes) : null
 
+  // 짧은 일정도 읽을 수 있게 최소 높이를 주고, 겹치면 아래로 살짝 밀어 낸다
+  let bottom = -Infinity
+  const layout = events.map((e) => {
+    const top = Math.max(y(toMin(e.start!)), bottom + 4)
+    const h = Math.max(y(endOf(e)) - top - 4, MIN_BLOCK)
+    bottom = top + h
+    return { e, top, h }
+  })
+  const total = Math.max(height, bottom + 8)
+
   return (
-    <section className="tb" style={{ height }} aria-label="시간표">
+    <section className="tb" style={{ height: total }} aria-label="시간표">
       {hours.map((h) => (
         <div key={h} className="tb-hour" style={{ top: y(h * 60) }}>
           <span>{String(h).padStart(2, '0')}</span>
         </div>
       ))}
-      {events.map((e) => {
-        const top = y(toMin(e.start!))
-        const h = Math.max(y(endOf(e)) - top - 4, MIN_BLOCK)
+      {layout.map(({ e, top, h }) => {
         const c = KIND_COLOR[e.kind]
         const dashed = e.mode === '자유' && !e.end
         const roomy = h >= 96

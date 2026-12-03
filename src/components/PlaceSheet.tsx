@@ -60,6 +60,8 @@ export function PlaceSheet({ event, onClose, onShowOnMap }: Props) {
             <h2>{e.title}</h2>
             <div className="badges">
               {e.meetup && <span className="badge dark">집합</span>}
+              {e.who === 'group' && <span className="badge">일행 일정</span>}
+              {e.who === 'owner' && <span className="badge">본인만</span>}
               {e.mode === '분산' && <span className="badge line">각자 자유</span>}
               {e.move && <span className="badge">{e.move.by}{e.move.duration ? ` ${e.move.duration}` : ''}</span>}
             </div>
@@ -77,9 +79,24 @@ export function PlaceSheet({ event, onClose, onShowOnMap }: Props) {
             </div>
           )}
           {e.options && (
-            <div className="row">
-              <span className="row-label" style={{ background: '#EEF1F7', color: '#374151' }}>후보</span>
-              <ul className="opts">{e.options.map((o) => <li key={o}>{o}</li>)}</ul>
+            <div className="opt-list">
+              <span className="row-label" style={{ background: '#EEF1F7', color: '#374151', alignSelf: 'flex-start' }}>
+                {e.kind === '식사' ? '후보' : '둘러볼 곳'}
+              </span>
+              {e.options.map((o) => (
+                <div key={o.name} className="opt">
+                  <div className="opt-text">
+                    <strong>{o.name}</strong>
+                    {o.note && <span>{o.note}</span>}
+                  </div>
+                  {o.ja && (
+                    <div className="opt-links">
+                      <a href={viewUrl(o)} target="_blank" rel="noreferrer" aria-label={`${o.name} 지도에서 보기`}><IconMap /></a>
+                      <a href={directionsUrl(o)} target="_blank" rel="noreferrer" aria-label={`${o.name} 길찾기`} className="dark"><IconNav /></a>
+                    </div>
+                  )}
+                </div>
+              ))}
             </div>
           )}
           {e.info?.tips?.map((t) => (
@@ -106,7 +123,7 @@ export function PlaceSheet({ event, onClose, onShowOnMap }: Props) {
                   <IconNav /> 길찾기
                 </a>
               </div>
-              {onShowOnMap && (
+              {onShowOnMap && e.place.lat != null && (
                 <button className="link-btn" onClick={() => onShowOnMap(e)}>오늘 동선 지도에서 위치 보기</button>
               )}
             </>

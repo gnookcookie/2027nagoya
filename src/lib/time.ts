@@ -55,6 +55,6 @@ export function statusOf(day: Day, now: Now): DayStatus {
   }
   const current = timed.find((e) => toMin(e.start!) <= now.minutes && now.minutes < endOf(e))
   const next = timed.find((e) => toMin(e.start!) > now.minutes)
-  const nextMeetup = timed.find((e) => e.meetup && toMin(e.start!) > now.minutes)
+  const nextMeetup = current?.meetup ? current : timed.find((e) => e.meetup && toMin(e.start!) > now.minutes)
   return { isToday, current, next, nextMeetup }
 }

@@ -28,6 +28,8 @@ jobs:
         env:
           # 저장소 Settings > Secrets and variables > Actions > Variables 에 CARTO_KEY 를 넣으면 지도 워터마크가 사라진다
           VITE_CARTO_KEY: ${{ vars.CARTO_KEY }}
+          # 구글 Apps Script 웹 앱 주소 (apps-script/README.md 참고). 없으면 정산은 각자 폰에만 저장
+          VITE_SHEET_URL: ${{ vars.SHEET_URL }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

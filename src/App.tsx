@@ -1,31 +1,56 @@
-import { Suspense, lazy, useCallback, useMemo, useState } from 'react'
+import { Suspense, lazy, useCallback, useMemo, useRef, useState } from 'react'
 import tripData from './data/trip.json'
-import type { Trip, TripEvent } from './types'
+import infoData from './data/info.json'
+import type { Info, Trip, TripEvent } from './types'
 import { getNow } from './lib/time'
+import { readView, visibleDays } from './lib/view'
 import { Schedule } from './components/Schedule'
 import { PlaceSheet } from './components/PlaceSheet'
 import { TabBar, type Tab } from './components/TabBar'
+import { InfoTab } from './components/InfoTab'
+import { MoneyTab } from './components/MoneyTab'
 
 const trip = tripData as Trip
+const info = infoData as Info
 // 지도 라이브러리는 크기가 커서 지도 탭을 열 때 불러온다
 const MapView = lazy(() => import('./components/MapView').then((m) => ({ default: m.MapView })))
 
+const ME_KEY = 'trip.me'
+
 export default function App() {
   const now = useMemo(getNow, [])
-  // ?view=group 이면 일행 화면(합류일부터만 보임)
-  const isGroup = new URLSearchParams(location.search).get('view') === 'group'
-  const days = useMemo(
-    () => (isGroup ? trip.days.filter((d) => d.day >= trip.groupFromDay) : trip.days),
-    [isGroup],
-  )
+  const view = useMemo(readView, [])
+  const days = useMemo(() => visibleDays(trip, view), [view])
 
-  const initialDay = days.find((d) => d.date === now.date)?.day ?? days.find((d) => d.events.length)?.day ?? days[0].day
+  const initialDay = days.find((d) => d.date === now.date)?.day ?? days[0].day
   const [dayNo, setDayNo] = useState(initialDay)
   const [tab, setTab] = useState<Tab>('schedule')
   const [sheet, setSheet] = useState<TripEvent | null>(null)
   const [focusId, setFocusId] = useState<string | null>(null)
+  const [me, setMe] = useState<string | null>(() => {
+    try {
+      return localStorage.getItem(ME_KEY) ?? (view === 'owner' ? 'me' : null)
+    } catch {
+      return view === 'owner' ? 'me' : null
+    }
+  })
+  const [msg, setMsg] = useState<string | null>(null)
+  const timer = useRef<number | undefined>(undefined)
   const day = days.find((d) => d.day === dayNo) ?? days[0]
 
+  const toast = useCallback((m: string) => {
+    setMsg(m)
+    window.clearTimeout(timer.current)
+    timer.current = window.setTimeout(() => setMsg(null), 2400)
+  }, [])
+  const pickMe = (id: string) => {
+    setMe(id)
+    try {
+      localStorage.setItem(ME_KEY, id)
+    } catch {
+      /* 무시 */
+    }
+  }
   const onFocus = useCallback((id: string) => setFocusId(id), [])
   const showOnMap = (e: TripEvent) => {
     setSheet(null)
@@ -35,30 +60,23 @@ export default function App() {
 
   return (
     <div className="app">
-      <main className={`main ${tab === 'map' ? 'full' : ''}`}>
+      <main className={`main ${tab === 'map' ? 'full' : tab === 'money' ? 'money' : ''}`}>
         {tab === 'schedule' && (
-          <Schedule days={days} day={day} now={now} onPickDay={setDayNo} onOpen={setSheet} />
+          <Schedule days={days} day={day} now={now} view={view} onPickDay={setDayNo} onOpen={setSheet} />
         )}
         {tab === 'map' && (
           <Suspense fallback={<div className="map-loading">지도 불러오는 중…</div>}>
             <MapView day={day} focusId={focusId} onOpen={setSheet} onFocus={onFocus} />
           </Suspense>
         )}
-        {tab === 'money' && <Soon title="정산" text="지출마다 함께한 사람을 골라 나누는 장부가 여기에 들어가요. 구글 시트와 연결하는 단계에서 만들어요." />}
-        {tab === 'info' && <Soon title="교통·숙소" text="숙소 주소 복사, 버스 탑승 위치, 9일차 공항 가는 시간표가 여기에 들어가요." />}
+        {tab === 'money' && <MoneyTab members={trip.members} me={me} onPickMe={pickMe} toast={toast} />}
+        {tab === 'info' && (
+          <InfoTab info={info} view={view} groupFromDay={trip.groupFromDay} day9={trip.days.find((d) => d.day === 9)} toast={toast} />
+        )}
       </main>
       <TabBar tab={tab} onChange={setTab} />
       <PlaceSheet event={sheet} onClose={() => setSheet(null)} onShowOnMap={tab === 'schedule' ? showOnMap : undefined} />
-      {isGroup && <span className="view-flag">일행 화면</span>}
-    </div>
-  )
-}
-
-function Soon({ title, text }: { title: string; text: string }) {
-  return (
-    <div className="screen">
-      <h1 className="soon-title">{title}</h1>
-      <div className="soon">{text}</div>
+      {msg && <div className="toast" role="status">{msg}</div>}
     </div>
   )
 }
