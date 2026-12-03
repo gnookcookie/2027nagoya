@@ -1,0 +1,166 @@
+import type { Day, TripEvent } from '../types'
+import { KIND_COLOR } from '../lib/kind'
+import { daysUntil, endOf, fmt, statusOf, toMin, type Now } from '../lib/time'
+import { IconFlag } from './Icons'
+
+const PX_PER_HOUR = 60
+const MIN_BLOCK = 46
+
+interface Props {
+  days: Day[]
+  day: Day
+  now: Now
+  onPickDay: (d: number) => void
+  onOpen: (e: TripEvent) => void
+}
+
+export function Schedule({ days, day, now, onPickDay, onOpen }: Props) {
+  const st = statusOf(day, now)
+  const dday = daysUntil(now, days[0].date)
+  const loose = day.events.filter((e) => !e.start)
+  const timed = day.events.filter((e) => e.start)
+
+  return (
+    <div className="screen">
+      <header className="sch-head">
+        <div className="sch-daynum">
+          <span className="sch-num">{day.day}</span>
+          <span className="sch-unit">일차</span>
+        </div>
+        <div className="sch-meta">
+          <strong>{Number(day.date.slice(5, 7))}월 {Number(day.date.slice(8))}일 {day.weekday}요일</strong>
+          <span>{day.title}</span>
+          <span className="seg">{day.segment}</span>
+        </div>
+      </header>
+
+      <nav className="daytabs" aria-label="날짜 선택">
+        {days.map((d) => (
+          <button
+            key={d.day}
+            className={d.day === day.day ? 'on' : ''}
+            onClick={() => onPickDay(d.day)}
+            aria-pressed={d.day === day.day}
+          >
+            <b>{d.day}</b>
+            <small>{Number(d.date.slice(5, 7))}/{Number(d.date.slice(8))}</small>
+          </button>
+        ))}
+      </nav>
+
+      <section className="bento">
+        <div className="tile tile-now">
+          {st.current ? (
+            <>
+              <span className="tile-label">지금</span>
+              <strong>{st.current.title}</strong>
+              <span>{st.current.end}까지</span>
+            </>
+          ) : st.isToday && st.next ? (
+            <>
+              <span className="tile-label">다음 일정 · {st.next.start}</span>
+              <strong>{st.next.title}</strong>
+              <span>{Math.max(0, toMin(st.next.start!) - now.minutes)}분 뒤</span>
+            </>
+          ) : dday > 0 ? (
+            <>
+              <span className="tile-label">여행까지</span>
+              <strong className="big">D-{dday}</strong>
+              <span>{day.base} 거점</span>
+            </>
+          ) : (
+            <>
+              <span className="tile-label">이날 첫 일정</span>
+              <strong>{st.next?.title ?? '자유 일정'}</strong>
+              <span>{st.next?.start ?? ''}</span>
+            </>
+          )}
+        </div>
+        <div className="tile tile-meet">
+          <span className="tile-label">다음 집합</span>
+          {st.nextMeetup ? (
+            <>
+              <strong className="big">{st.nextMeetup.start}</strong>
+              <span>{st.nextMeetup.place?.name ?? st.nextMeetup.title}</span>
+            </>
+          ) : (
+            <>
+              <strong>없음</strong>
+              <span>각자 자유</span>
+            </>
+          )}
+        </div>
+      </section>
+
+      {day.events.length === 0 ? (
+        <p className="empty">시제품에는 7일차만 들어 있어요. 나머지 날은 곧 채워집니다.</p>
+      ) : (
+        <>
+          {loose.length > 0 && (
+            <div className="loose">
+              {loose.map((e) => (
+                <button key={e.id} className="loose-chip" onClick={() => onOpen(e)}>
+                  <b>{e.slot}</b> {e.title}
+                </button>
+              ))}
+            </div>
+          )}
+          <TimeBlocks events={timed} now={st.isToday ? now : undefined} currentId={st.current?.id} onOpen={onOpen} />
+        </>
+      )}
+    </div>
+  )
+}
+
+function TimeBlocks({ events, now, currentId, onOpen }: { events: TripEvent[]; now?: Now; currentId?: string; onOpen: (e: TripEvent) => void }) {
+  if (events.length === 0) return null
+  const startH = Math.floor(Math.min(...events.map((e) => toMin(e.start!))) / 60)
+  const endH = Math.ceil(Math.max(...events.map(endOf)) / 60)
+  const y = (min: number) => ((min - startH * 60) / 60) * PX_PER_HOUR
+  const height = (endH - startH) * PX_PER_HOUR
+  const hours = Array.from({ length: endH - startH + 1 }, (_, i) => startH + i)
+  const nowY = now && now.minutes >= startH * 60 && now.minutes <= endH * 60 ? y(now.minutes) : null
+
+  return (
+    <section className="tb" style={{ height }} aria-label="시간표">
+      {hours.map((h) => (
+        <div key={h} className="tb-hour" style={{ top: y(h * 60) }}>
+          <span>{String(h).padStart(2, '0')}</span>
+        </div>
+      ))}
+      {events.map((e) => {
+        const top = y(toMin(e.start!))
+        const h = Math.max(y(endOf(e)) - top - 4, MIN_BLOCK)
+        const c = KIND_COLOR[e.kind]
+        const dashed = e.mode === '자유' && !e.end
+        const roomy = h >= 96
+        return (
+          <button
+            key={e.id}
+            className={`tb-block ${dashed ? 'dashed' : ''} ${h < 60 ? 'tight' : ''} ${e.id === currentId ? 'current' : ''}`}
+            style={{ top, height: h, background: dashed ? 'transparent' : c.bg }}
+            onClick={() => onOpen(e)}
+          >
+            <span className="tb-time" style={{ color: c.ink }}>
+              {e.start}{e.end ? ` – ${e.end}` : '~'}
+              {e.mode === '분산' && ' · 각자'}
+              {e.meetup && (
+                <span className="meet"><IconFlag size={12} /> 집합</span>
+              )}
+            </span>
+            <strong className="tb-title">{e.title}</strong>
+            {roomy && e.info?.highlights && (
+              <span className="tb-sub">{e.info.highlights.slice(0, 3).join(' · ')}</span>
+            )}
+            {roomy && !e.info?.highlights && e.info?.summary && <span className="tb-sub">{e.info.summary}</span>}
+          </button>
+        )
+      })}
+      {nowY !== null && (
+        <div className="tb-now" style={{ top: nowY }} aria-label={`현재 시각 ${fmt(now!.minutes)}`}>
+          <span />
+        </div>
+      )}
+    </section>
+  )
+}

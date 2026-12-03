@@ -1,0 +1,118 @@
+import { useEffect, useRef, useState } from 'react'
+import type { TripEvent } from '../types'
+import { KIND_COLOR } from '../lib/kind'
+import { directionsUrl, viewUrl } from '../lib/links'
+import { IconClose, IconMap, IconNav, IconPin } from './Icons'
+
+interface Props {
+  event: TripEvent | null
+  onClose: () => void
+  onShowOnMap?: (e: TripEvent) => void
+}
+
+/** 아래에서 올라오는 장소 정보 카드. 손잡이를 끌어내리면 닫힌다. */
+export function PlaceSheet({ event, onClose, onShowOnMap }: Props) {
+  const [shown, setShown] = useState<TripEvent | null>(event)
+  const [drag, setDrag] = useState(0)
+  const startY = useRef<number | null>(null)
+
+  useEffect(() => {
+    if (event) setShown(event)
+  }, [event])
+
+  const open = !!event
+  const e = shown
+  if (!e) return null
+  const c = KIND_COLOR[e.kind]
+
+  const down = (ev: React.PointerEvent) => {
+    startY.current = ev.clientY
+    ;(ev.target as HTMLElement).setPointerCapture(ev.pointerId)
+  }
+  const move = (ev: React.PointerEvent) => {
+    if (startY.current !== null) setDrag(Math.max(0, ev.clientY - startY.current))
+  }
+  const up = () => {
+    if (drag > 90) onClose()
+    setDrag(0)
+    startY.current = null
+  }
+
+  return (
+    <div className={`sheet-wrap ${open ? 'open' : ''}`} onTransitionEnd={() => !open && setShown(null)}>
+      <div className="sheet-backdrop" onClick={onClose} />
+      <section
+        className="sheet"
+        role="dialog"
+        aria-modal="true"
+        aria-label={e.title}
+        style={drag ? { transform: `translateY(${drag}px)`, transition: 'none' } : undefined}
+      >
+        <div className="sheet-handle" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
+          <span />
+        </div>
+        <div className="sheet-top" style={{ background: c.bg }}>
+          <div>
+            <span className="sheet-kind" style={{ color: c.ink }}>
+              {e.kind}
+              {e.start ? ` · ${e.start}${e.end ? ` – ${e.end}` : '~'}` : e.slot ? ` · ${e.slot}` : ''}
+            </span>
+            <h2>{e.title}</h2>
+            <div className="badges">
+              {e.meetup && <span className="badge dark">집합</span>}
+              {e.mode === '분산' && <span className="badge line">각자 자유</span>}
+              {e.move && <span className="badge">{e.move.by}{e.move.duration ? ` ${e.move.duration}` : ''}</span>}
+            </div>
+          </div>
+          <button className="icon-btn" onClick={onClose} aria-label="닫기"><IconClose /></button>
+        </div>
+
+        <div className="sheet-body">
+          {e.info?.summary && <p className="summary">{e.info.summary}</p>}
+
+          {e.info?.highlights && (
+            <div className="row">
+              <span className="row-label" style={{ background: '#FDECE8', color: '#B4361F' }}>추천</span>
+              <div className="chips">{e.info.highlights.map((h) => <span key={h} className="chip">{h}</span>)}</div>
+            </div>
+          )}
+          {e.options && (
+            <div className="row">
+              <span className="row-label" style={{ background: '#EEF1F7', color: '#374151' }}>후보</span>
+              <ul className="opts">{e.options.map((o) => <li key={o}>{o}</li>)}</ul>
+            </div>
+          )}
+          {e.info?.tips?.map((t) => (
+            <div className="row" key={t}>
+              <span className="row-label" style={{ background: '#D9F4E6', color: '#166534' }}>팁</span>
+              <p>{t}</p>
+            </div>
+          ))}
+          {e.info?.hours && (
+            <div className="row">
+              <span className="row-label" style={{ background: '#EEF1F7', color: '#374151' }}>시간</span>
+              <p className="muted">{e.info.hours}</p>
+            </div>
+          )}
+
+          {e.place && (
+            <>
+              <p className="place-line"><IconPin size={14} /> {e.place.name}</p>
+              <div className="btn-row">
+                <a className="btn" href={viewUrl(e.place)} target="_blank" rel="noreferrer">
+                  <IconMap /> 지도에서 보기
+                </a>
+                <a className="btn dark" href={directionsUrl(e.place)} target="_blank" rel="noreferrer">
+                  <IconNav /> 길찾기
+                </a>
+              </div>
+              {onShowOnMap && (
+                <button className="link-btn" onClick={() => onShowOnMap(e)}>오늘 동선 지도에서 위치 보기</button>
+              )}
+            </>
+          )}
+        </div>
+      </section>
+    </div>
+  )
+}
