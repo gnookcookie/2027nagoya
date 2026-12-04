@@ -1,0 +1,11 @@
+[
+  { "id": "passport", "title": "여권", "note": "유효기간 확인 · 면세 환급 때도 원본 필요" },
+  { "id": "vjw", "title": "Visit Japan Web 등록", "note": "입국 심사·세관 QR 미리 만들기", "url": "https://www.vjw.digital.go.jp/" },
+  { "id": "money", "title": "환전 또는 트래블카드", "note": "현금만 받는 가게도 있어요" },
+  { "id": "insurance", "title": "여행자보험" },
+  { "id": "data", "title": "유심 · eSIM · 로밍" },
+  { "id": "ticket", "title": "항공 e티켓 · 온라인 체크인" },
+  { "id": "ic", "title": "교통카드", "note": "아이폰은 지갑 앱에 Suica 추가 가능" },
+  { "id": "power", "title": "110V 돼지코 어댑터 · 보조배터리", "note": "보조배터리는 기내 반입만 가능" },
+  { "id": "idp", "title": "국제운전면허증 + 한국 면허증", "note": "운전할 사람만 · 둘 다 없으면 렌터카 못 빌려요", "optional": true }
+]

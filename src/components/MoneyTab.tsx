@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { Flight, Member } from '../types'
 import {
-  addExpense, arrive, balances, cachedLedger, deleteExpense, isShared, loadLedger, settle, unarrive, yen,
+  addExpense, arrive, balances, cachedLedger, deleteExpense, isShared, loadLedger, localChecks, setCheck, settle, unarrive, yen,
   type Expense, type Ledger,
 } from '../lib/sheet'
 import { shareText } from '../lib/copy'
 import { IconClose } from './Icons'
+import { Checklist } from './Checklist'
+import { getNow } from '../lib/time'
 
 interface Props {
   members: Member[]
@@ -67,6 +69,13 @@ export function MoneyTab({ members, flights, me, onPickMe, toast }: Props) {
   const arrivedMe = me ? ledger.arrivals.find((a) => a.member === me) : undefined
   const arrivedCount = members.filter((m) => ledger.arrivals.some((a) => a.member === m.id)).length
 
+  // 시트가 체크리스트를 지원하면 공유, 아니면 이 폰에만
+  const checksShared = isShared() && Array.isArray(ledger.checks)
+  const checks = ledger.checks ?? localChecks()
+  // 첫 일행 입국일(1/24) 전에는 펼쳐 두고, 여행이 시작되면 접어 둔다
+  const beforeTrip = getNow().date < '2027-01-24'
+  const onToggleCheck = (item: string, done: boolean) => me && run(setCheck(me, item, done), done ? '체크했어요' : '체크를 풀었어요')
+
   const onArrive = async () => {
     if (!me) return
     await run(arrive(me), '입국 완료로 표시했어요')
@@ -94,6 +103,8 @@ export function MoneyTab({ members, flights, me, onPickMe, toast }: Props) {
           </div>
         </section>
       )}
+
+      <Checklist members={members} me={me} checks={checks} shared={checksShared} busy={syncing} open={beforeTrip} onToggle={onToggleCheck} />
 
       <section className="sec">
         <h2>입국 현황 <span className="muted small">{arrivedCount}/{members.length}</span></h2>

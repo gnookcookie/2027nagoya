@@ -2,13 +2,15 @@
  * 나고야 여행 앱 — 정산·입국 기록 저장용 Apps Script
  *
  * 구글 시트에 붙여서 '웹 앱'으로 배포하면 앱이 이 주소로 읽고 씁니다.
- * 시트 탭 두 개(expenses, arrivals)는 처음 실행할 때 자동으로 만들어집니다.
+ * 시트 탭 세 개(expenses, arrivals, checks)는 처음 실행할 때 자동으로 만들어집니다.
  */
 
 const EXPENSES = 'expenses'
 const ARRIVALS = 'arrivals'
 const EXP_HEAD = ['id', 'title', 'amount', 'payer', 'participants', 'at', 'by']
 const ARR_HEAD = ['member', 'at']
+const CHECKS = 'checks'
+const CHK_HEAD = ['member', 'item', 'at']
 
 function doGet(e) {
   return json_(listAll_())
@@ -33,6 +35,12 @@ function doPost(e) {
       sh.appendRow([String(body.member), String(body.at)])
     } else if (body.action === 'unarrive') {
       deleteWhere_(sheet_(ARRIVALS, ARR_HEAD), 0, String(body.member))
+    } else if (body.action === 'check') {
+      const sh = sheet_(CHECKS, CHK_HEAD)
+      deleteCheck_(sh, String(body.member), String(body.item))
+      sh.appendRow([String(body.member), String(body.item), String(body.at)])
+    } else if (body.action === 'uncheck') {
+      deleteCheck_(sheet_(CHECKS, CHK_HEAD), String(body.member), String(body.item))
     }
   } finally {
     lock.releaseLock()
@@ -50,7 +58,10 @@ function listAll_() {
   const arr = rows_(sheet_(ARRIVALS, ARR_HEAD)).map(function (r) {
     return { member: String(r[0]), at: String(r[1]) }
   })
-  return { expenses: exp, arrivals: arr }
+  const chk = rows_(sheet_(CHECKS, CHK_HEAD)).map(function (r) {
+    return { member: String(r[0]), item: String(r[1]), at: String(r[2]) }
+  })
+  return { expenses: exp, arrivals: arr, checks: chk }
 }
 
 function sheet_(name, head) {
@@ -74,6 +85,13 @@ function deleteWhere_(sh, col, value) {
   const rows = rows_(sh)
   for (let i = rows.length - 1; i >= 0; i--) {
     if (String(rows[i][col]) === value) sh.deleteRow(i + 2)
+  }
+}
+
+function deleteCheck_(sh, member, item) {
+  const rows = rows_(sh)
+  for (let i = rows.length - 1; i >= 0; i--) {
+    if (String(rows[i][0]) === member && String(rows[i][1]) === item) sh.deleteRow(i + 2)
   }
 }
 
