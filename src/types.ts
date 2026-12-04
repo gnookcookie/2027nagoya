@@ -83,6 +83,7 @@ export interface Hotel {
   area: string
   fromDay: number
   note?: string
+  pid?: string
   candidates?: { name: string; ja?: string; note?: string; pid?: string }[]
 }
 

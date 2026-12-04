@@ -61,46 +61,22 @@
     {
       "dates": "1/24",
       "nights": "1박",
-      "name": "게로 온천 료칸·호텔",
-      "area": "게로 온천",
+      "name": "게로 에어비앤비",
+      "area": "게로 온천 · 유노시마",
       "fromDay": 5,
-      "note": "예약 전 · 후보",
-      "candidates": [
-        {
-          "name": "쿠사카베 아르메리아",
-          "ja": "下呂温泉 くさかべアルメリア",
-          "pid": "ChIJhYh6m73bAmARdnTWTHxL_1o"
-        },
-        {
-          "name": "보센칸",
-          "ja": "下呂温泉 望川館",
-          "pid": "ChIJoVdfubzbAmARPX6L95tmKpc"
-        },
-        {
-          "name": "스이메이칸",
-          "ja": "下呂温泉 水明館",
-          "pid": "ChIJt5yhirjbAmARvInKTpWzY44"
-        }
-      ]
+      "note": "에어비앤비 · 예약 완료",
+      "ja": "岐阜県下呂市湯之島499-5",
+      "pid": "ChIJ7ZvOb7vbAmARCa-IibyM4r4"
     },
     {
       "dates": "1/25 ~ 1/27",
       "nights": "3박",
-      "name": "야바초·사카에 숙소",
-      "area": "오스 · 야바초",
+      "name": "비바 아파트 야바초",
+      "area": "사카에 5초메 · 야바초역 도보 약 3분",
       "fromDay": 6,
-      "note": "예약 전 · 후보",
-      "candidates": [
-        {
-          "name": "GRAND BASE 오스",
-          "ja": "GRAND BASE 大須",
-          "pid": "ChIJGWrFNup3A2ARTX3Oc9ddkGg"
-        },
-        {
-          "name": "trive osu Ⅰ",
-          "ja": "trive osu"
-        }
-      ]
+      "note": "에어비앤비 · 예약 완료",
+      "ja": "愛知県名古屋市中区栄5丁目12-30",
+      "pid": "ChIJRWSEE89wA2ARfwVmqYQiY80"
     }
   ],
   "transports": [

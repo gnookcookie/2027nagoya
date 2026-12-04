@@ -872,36 +872,18 @@
           "id": "d5-05",
           "start": "15:30",
           "end": "16:00",
-          "title": "료칸 · 호텔 체크인",
+          "title": "숙소 체크인",
           "kind": "숙소",
           "mode": "함께",
           "place": {
-            "name": "게로 온천",
-            "ja": "下呂温泉",
-            "lat": 35.8085,
-            "lng": 137.2445,
-            "approx": true,
-            "pid": "ChIJcReqJ7nbAmARONH1hjjKcQk"
+            "name": "게로 에어비앤비",
+            "ja": "岐阜県下呂市湯之島499-5",
+            "lat": 35.8115,
+            "lng": 137.23939,
+            "pid": "ChIJ7ZvOb7vbAmARCa-IibyM4r4"
           },
-          "options": [
-            {
-              "name": "쿠사카베 아르메리아",
-              "ja": "下呂温泉 くさかべアルメリア",
-              "pid": "ChIJhYh6m73bAmARdnTWTHxL_1o"
-            },
-            {
-              "name": "보센칸",
-              "ja": "下呂温泉 望川館",
-              "pid": "ChIJoVdfubzbAmARPX6L95tmKpc"
-            },
-            {
-              "name": "스이메이칸",
-              "ja": "下呂温泉 水明館",
-              "pid": "ChIJt5yhirjbAmARvInKTpWzY44"
-            }
-          ],
           "info": {
-            "summary": "아직 예약 전 · 후보 3곳"
+            "summary": "에어비앤비 · 게로 온천 유노시마"
           }
         },
         {
@@ -1055,11 +1037,11 @@
           "kind": "숙소",
           "mode": "함께",
           "place": {
-            "name": "야바초",
-            "ja": "矢場町駅",
-            "lat": 35.16357,
-            "lng": 136.90885,
-            "pid": "ChIJS74QX85wA2AR2_eMCHoZcC4"
+            "name": "비바 아파트 야바초 (에어비앤비)",
+            "ja": "愛知県名古屋市中区栄5丁目12-30",
+            "lat": 35.16376,
+            "lng": 136.91116,
+            "pid": "ChIJRWSEE89wA2ARfwVmqYQiY80"
           },
           "info": {
             "summary": "체크인 전이라 짐만 맡기고 늦은 점심"
@@ -1099,11 +1081,14 @@
           "kind": "숙소",
           "mode": "함께",
           "place": {
-            "name": "야바초",
-            "ja": "矢場町駅",
-            "lat": 35.16357,
-            "lng": 136.90885,
-            "pid": "ChIJS74QX85wA2AR2_eMCHoZcC4"
+            "name": "비바 아파트 야바초 (에어비앤비)",
+            "ja": "愛知県名古屋市中区栄5丁目12-30",
+            "lat": 35.16376,
+            "lng": 136.91116,
+            "pid": "ChIJRWSEE89wA2ARfwVmqYQiY80"
+          },
+          "info": {
+            "summary": "에어비앤비 · 야바초역에서 걸어서 약 3분 (3박)"
           }
         },
         {

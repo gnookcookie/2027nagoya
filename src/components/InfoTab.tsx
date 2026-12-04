@@ -18,6 +18,7 @@ interface Props {
 }
 
 const MEMO_KEY = 'trip.memo'
+const isAddr = (s: string) => /^[^\s]{2,3}[都道府県]/.test(s)
 
 export function InfoTab({ info, flights, members, me, view, groupFromDay, day9, toast }: Props) {
   const fromDay = view === 'group' ? groupFromDay : 1
@@ -64,14 +65,14 @@ export function InfoTab({ info, flights, members, me, view, groupFromDay, day9, 
             ))}
             {h.ja && (
               <div className="btn-row three">
-                <button className="btn small" onClick={() => copy(h.ja!, '일본어 이름')}>이름 복사</button>
-                <a className="btn small" href={viewUrl({ name: h.name, ja: h.ja })} target="_blank" rel="noreferrer"><IconMap /> 지도</a>
-                <a className="btn small dark" href={directionsUrl({ name: h.name, ja: h.ja })} target="_blank" rel="noreferrer"><IconNav /> 길찾기</a>
+                <button className="btn small" onClick={() => copy(h.ja!, isAddr(h.ja!) ? '일본어 주소' : '일본어 이름')}>{isAddr(h.ja!) ? '주소 복사' : '이름 복사'}</button>
+                <a className="btn small" href={viewUrl(h)} target="_blank" rel="noreferrer"><IconMap /> 지도</a>
+                <a className="btn small dark" href={directionsUrl(h)} target="_blank" rel="noreferrer"><IconNav /> 길찾기</a>
               </div>
             )}
           </article>
         ))}
-        <p className="muted small">일본어 이름은 택시 기사님께 보여 주거나 붙여 넣기용이에요.</p>
+        <p className="muted small">일본어 이름·주소는 택시 기사님께 보여 주거나 붙여 넣기용이에요.</p>
       </section>
 
       {airport && airport.length > 0 && (
