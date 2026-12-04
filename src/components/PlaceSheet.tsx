@@ -26,7 +26,7 @@ export function PlaceSheet({ event, onClose, onShowOnMap }: Props) {
   if (!e) return null
   const c = KIND_COLOR[e.kind]
   const photo = photoFor(e.id)
-  const photoQuery = e.place?.ja ?? e.options?.find((o) => o.ja)?.ja
+  const photoTarget = e.place?.ja ? e.place : e.options?.find((o) => o.ja && !o.near)
 
   const down = (ev: React.PointerEvent) => {
     startY.current = ev.clientY
@@ -98,7 +98,12 @@ export function PlaceSheet({ event, onClose, onShowOnMap }: Props) {
                     <strong>{o.name}</strong>
                     {o.note && <span>{o.note}</span>}
                   </div>
-                  {o.ja && (
+                  {o.ja && o.near && (
+                    <div className="opt-links">
+                      <a className="near" href={viewUrl(o)} target="_blank" rel="noreferrer" aria-label={`${o.name} 주변 검색`}>검색</a>
+                    </div>
+                  )}
+                  {o.ja && !o.near && (
                     <div className="opt-links">
                       <a href={viewUrl(o)} target="_blank" rel="noreferrer" aria-label={`${o.name} 지도에서 보기`}><IconMap /></a>
                       <a href={directionsUrl(o)} target="_blank" rel="noreferrer" aria-label={`${o.name} 길찾기`} className="dark"><IconNav /></a>
@@ -121,8 +126,8 @@ export function PlaceSheet({ event, onClose, onShowOnMap }: Props) {
             </div>
           )}
 
-          {photoQuery && (
-            <a className="link-btn" href={viewUrl({ name: e.title, ja: photoQuery })} target="_blank" rel="noreferrer">
+          {photoTarget && (
+            <a className="link-btn" href={viewUrl(photoTarget)} target="_blank" rel="noreferrer">
               구글 지도에서 사진 보기
             </a>
           )}

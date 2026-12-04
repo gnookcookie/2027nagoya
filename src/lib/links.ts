@@ -1,19 +1,27 @@
-/** 구글 지도 링크. 현지 이름(ja)이 있으면 이름으로 찾아 정확한 가게·지점으로 연결한다. */
-interface Target {
+/**
+ * 구글 지도 링크.
+ * pid(구글 장소 ID)가 있으면 검색 목록 없이 그 장소 카드가 바로 열린다.
+ * near가 켜진 항목(편의점·이자카야처럼 특정 가게가 아닌 것)은 '내 주변 검색'으로 연다.
+ */
+export interface Target {
   name: string
   ja?: string
   lat?: number
   lng?: number
+  pid?: string
+  near?: boolean
 }
 
 const query = (p: Target) => p.ja ?? (p.lat != null && p.lng != null ? `${p.lat},${p.lng}` : p.name)
 
 /** 구글 지도에서 장소 보기 (앱이 있으면 앱으로 열림) */
 export function viewUrl(p: Target) {
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query(p))}`
+  const pid = p.pid ? `&query_place_id=${encodeURIComponent(p.pid)}` : ''
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query(p))}${pid}`
 }
 
 /** 현재 위치에서 길찾기 (기본: 대중교통) */
 export function directionsUrl(p: Target, mode: 'transit' | 'walking' | 'driving' = 'transit') {
-  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(query(p))}&travelmode=${mode}`
+  const pid = p.pid ? `&destination_place_id=${encodeURIComponent(p.pid)}` : ''
+  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(query(p))}${pid}&travelmode=${mode}`
 }

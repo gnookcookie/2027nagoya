@@ -11,11 +11,13 @@
         {
           "name": "호텔 수이 고베 산노미야 바이 아베스트",
           "ja": "HOTEL SUI 神戸三宮 by ABEST",
-          "note": "대욕장 · 무료 야식"
+          "note": "대욕장 · 무료 야식",
+          "pid": "ChIJ__8_3-OOAGARvS07sKQIRi0"
         },
         {
           "name": "KOKO HOTEL 고베 산노미야",
-          "ja": "KOKO HOTEL 神戸三宮"
+          "ja": "KOKO HOTEL 神戸三宮",
+          "pid": "ChIJLwDEjt6PAGARo_AG3B3G4UA"
         }
       ]
     },
@@ -30,11 +32,13 @@
         {
           "name": "호텔 엘시언트 교토",
           "ja": "ホテルエルシエント京都",
-          "note": "대욕장"
+          "note": "대욕장",
+          "pid": "ChIJ2TkpW6wIAWARHE6lEPbg7Jw"
         },
         {
           "name": "알몬트 호텔 교토",
-          "ja": "アルモントホテル京都"
+          "ja": "アルモントホテル京都",
+          "pid": "ChIJ2XKv2LIIAWARcN_URhWO2n8"
         }
       ]
     },
@@ -49,7 +53,8 @@
         {
           "name": "나인 아워스 나고야역",
           "ja": "ナインアワーズ名古屋駅",
-          "note": "캡슐 호텔"
+          "note": "캡슐 호텔",
+          "pid": "ChIJ1Um9yOd2A2AR7kmEVuAFKfw"
         }
       ]
     },
@@ -63,15 +68,18 @@
       "candidates": [
         {
           "name": "쿠사카베 아르메리아",
-          "ja": "下呂温泉 くさかべアルメリア"
+          "ja": "下呂温泉 くさかべアルメリア",
+          "pid": "ChIJhYh6m73bAmARdnTWTHxL_1o"
         },
         {
           "name": "보센칸",
-          "ja": "下呂温泉 望川館"
+          "ja": "下呂温泉 望川館",
+          "pid": "ChIJoVdfubzbAmARPX6L95tmKpc"
         },
         {
           "name": "스이메이칸",
-          "ja": "下呂温泉 水明館"
+          "ja": "下呂温泉 水明館",
+          "pid": "ChIJt5yhirjbAmARvInKTpWzY44"
         }
       ]
     },
@@ -85,7 +93,8 @@
       "candidates": [
         {
           "name": "GRAND BASE 오스",
-          "ja": "GRAND BASE 大須"
+          "ja": "GRAND BASE 大須",
+          "pid": "ChIJGWrFNup3A2ARTX3Oc9ddkGg"
         },
         {
           "name": "trive osu Ⅰ",

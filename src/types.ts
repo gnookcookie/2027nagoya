@@ -11,6 +11,10 @@ export interface Place {
   lng?: number
   /** true면 좌표가 대략값 */
   approx?: boolean
+  /** 구글 장소 ID: 있으면 검색 목록 없이 그 장소가 바로 열림 */
+  pid?: string
+  /** 특정 가게가 아닌 항목: 주변 검색으로 열기 */
+  near?: boolean
 }
 
 /** 후보 가게·장소 */
@@ -18,6 +22,8 @@ export interface Option {
   name: string
   ja?: string
   note?: string
+  pid?: string
+  near?: boolean
 }
 
 export interface TripEvent {
@@ -77,7 +83,7 @@ export interface Hotel {
   area: string
   fromDay: number
   note?: string
-  candidates?: { name: string; ja?: string; note?: string }[]
+  candidates?: { name: string; ja?: string; note?: string; pid?: string }[]
 }
 
 export interface Transport {

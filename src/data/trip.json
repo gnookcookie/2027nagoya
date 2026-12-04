@@ -44,7 +44,8 @@
             "name": "간사이 국제공항",
             "ja": "関西国際空港",
             "lat": 34.43056,
-            "lng": 135.23028
+            "lng": 135.23028,
+            "pid": "ChIJt_e-EhO5AGARW3FRwrmJe5w"
           },
           "info": {
             "summary": "입국 수속과 수하물 수령",
@@ -68,7 +69,8 @@
             "name": "산노미야역",
             "ja": "三ノ宮駅",
             "lat": 34.6946,
-            "lng": 135.1956
+            "lng": 135.1956,
+            "pid": "ChIJMyrOC-OOAGARaYTs9vv5t4w"
           },
           "info": {
             "summary": "간사이공항에서 고베 산노미야까지 버스 한 번에"
@@ -88,11 +90,13 @@
             {
               "name": "호텔 수이 고베 산노미야 바이 아베스트",
               "ja": "HOTEL SUI 神戸三宮 by ABEST",
-              "note": "대욕장 · 무료 야식"
+              "note": "대욕장 · 무료 야식",
+              "pid": "ChIJ__8_3-OOAGARvS07sKQIRi0"
             },
             {
               "name": "KOKO HOTEL 고베 산노미야",
-              "ja": "KOKO HOTEL 神戸三宮"
+              "ja": "KOKO HOTEL 神戸三宮",
+              "pid": "ChIJLwDEjt6PAGARo_AG3B3G4UA"
             }
           ]
         },
@@ -108,7 +112,8 @@
             "ja": "長田本庄軒 三宮センタープラザ店",
             "lat": 34.6915,
             "lng": 135.1932,
-            "approx": true
+            "approx": true,
+            "pid": "ChIJlXCWRfuOAGARFiVu9S39T5k"
           },
           "info": {
             "summary": "소 힘줄과 곤약을 달게 졸인 '보카케'를 넣은 고베 서민식 철판 요리. 혼자 먹기 편한 가게",
@@ -129,33 +134,39 @@
             "name": "난킨마치",
             "ja": "南京町",
             "lat": 34.688,
-            "lng": 135.1876
+            "lng": 135.1876,
+            "pid": "ChIJkaqwvf2OAGARARl_1gEYbx0"
           },
           "options": [
             {
               "name": "이쿠타 신사",
               "ja": "生田神社",
-              "note": "도심 평지라 가볍게"
+              "note": "도심 평지라 가볍게",
+              "pid": "ChIJweCflOOOAGARSAhXB35rPCY"
             },
             {
               "name": "기타노이진칸",
               "ja": "北野異人館街",
-              "note": "서양식 옛 건물 거리, 오르막길"
+              "note": "서양식 옛 건물 거리, 오르막길",
+              "pid": "ChIJT6cViuCOAGARegX_ORkvbs0"
             },
             {
               "name": "로쇼키 · 부타만",
               "ja": "老祥記",
-              "note": "난킨마치의 돼지고기 찐만두"
+              "note": "난킨마치의 돼지고기 찐만두",
+              "pid": "ChIJqekXdf2OAGARNkubEFMP10s"
             },
             {
               "name": "간소 교자엔 · 미소 교자",
               "ja": "元祖ぎょうざ苑",
-              "note": "된장 소스에 찍어 먹는 군만두"
+              "note": "된장 소스에 찍어 먹는 군만두",
+              "pid": "ChIJM9Kdnf2OAGAR3xDQIPQ0frQ"
             },
             {
               "name": "윤윤 · 야키 쇼롱포",
               "ja": "YUNYUN 南京町",
-              "note": "바닥을 바삭하게 구운 소룡포, 늘 줄 서는 집"
+              "note": "바닥을 바삭하게 구운 소룡포, 늘 줄 서는 집",
+              "pid": "ChIJeQC_qP2OAGARu28L0YXIA9s"
             }
           ],
           "info": {
@@ -176,7 +187,8 @@
             "name": "메리켄 파크",
             "ja": "メリケンパーク",
             "lat": 34.6825,
-            "lng": 135.1895
+            "lng": 135.1895,
+            "pid": "ChIJZVMziP-OAGAR11WzVqBbDIQ"
           },
           "info": {
             "summary": "고베항 바닷가 공원. 해가 지면 포트타워와 항구 불빛이 켜짐",
@@ -196,7 +208,8 @@
           "mode": "함께",
           "place": {
             "name": "그릴 잇페이 산노미야점",
-            "ja": "グリル一平 三宮店"
+            "ja": "グリル一平 三宮店",
+            "pid": "ChIJl5sHoeWOAGARzjnweA049gE"
           },
           "info": {
             "summary": "고베식 경양식집. 얇고 바삭한 레어 비프카츠에 데미그라스 소스",
@@ -246,12 +259,14 @@
             {
               "name": "이시다 본점",
               "ja": "神戸牛ステーキ Ishida. 本店",
-              "note": "런치 11:30부터"
+              "note": "런치 11:30부터",
+              "pid": "ChIJn-7FjeSOAGARmnYsKmm2xGM"
             },
             {
               "name": "모리야 본점",
               "ja": "モーリヤ本店",
-              "note": "11:00부터"
+              "note": "11:00부터",
+              "pid": "ChIJIRBfZuOOAGAROCutFua_i7o"
             }
           ],
           "info": {
@@ -277,7 +292,8 @@
             "name": "교토역",
             "ja": "京都駅",
             "lat": 34.9858,
-            "lng": 135.7588
+            "lng": 135.7588,
+            "pid": "ChIJ7wKLka4IAWARCByidG5EGrY"
           },
           "info": {
             "summary": "호텔에서 짐 찾아 JR 산노미야역에서 출발"
@@ -294,11 +310,13 @@
             {
               "name": "호텔 엘시언트 교토",
               "ja": "ホテルエルシエント京都",
-              "note": "대욕장"
+              "note": "대욕장",
+              "pid": "ChIJ2TkpW6wIAWARHE6lEPbg7Jw"
             },
             {
               "name": "알몬트 호텔 교토",
-              "ja": "アルモントホテル京都"
+              "ja": "アルモントホテル京都",
+              "pid": "ChIJ2XKv2LIIAWARcN_URhWO2n8"
             }
           ],
           "info": {
@@ -316,20 +334,24 @@
             "name": "신쿄고쿠 상점가",
             "ja": "新京極商店街",
             "lat": 35.0058,
-            "lng": 135.7678
+            "lng": 135.7678,
+            "pid": "ChIJq5ZudJQIAWAR2GtLSaqsKYY"
           },
           "options": [
             {
               "name": "가와라마치·시조 골목 카페",
-              "ja": "四条河原町"
+              "ja": "四条河原町",
+              "near": true
             },
             {
               "name": "데라마치 상점가",
-              "ja": "寺町京極商店街"
+              "ja": "寺町京極商店街",
+              "pid": "ChIJ9-t60pUIAWARIlo7RBXzzOg"
             },
             {
               "name": "신쿄고쿠 상점가",
-              "ja": "新京極商店街"
+              "ja": "新京極商店街",
+              "pid": "ChIJq5ZudJQIAWAR2GtLSaqsKYY"
             }
           ],
           "info": {
@@ -350,12 +372,14 @@
             {
               "name": "카이다시멘 키타다",
               "ja": "貝だし麺 きた田",
-              "note": "교토역 근처, 대합 조개 육수"
+              "note": "교토역 근처, 대합 조개 육수",
+              "pid": "ChIJiYzHABEJAWAR4qy5YE9hKO0"
             },
             {
               "name": "라멘 센노카제 교토",
               "ja": "らーめん 千の風 京都",
-              "note": "가와라마치, 혼자 앉기 좋은 카운터석"
+              "note": "가와라마치, 혼자 앉기 좋은 카운터석",
+              "pid": "ChIJxegDSJQIAWARKYgV3JBG3xk"
             }
           ]
         },
@@ -370,12 +394,14 @@
             "name": "폰토초",
             "ja": "先斗町",
             "lat": 35.006,
-            "lng": 135.7712
+            "lng": 135.7712,
+            "pid": "ChIJ8WEFK5UIAWAR85yFl3GhcxA"
           },
           "options": [
             {
               "name": "기온",
-              "ja": "祇園"
+              "ja": "祇園",
+              "pid": "Ei9IYW5hbWlrb2ppLWRvcmksIEhpZ2FzaGl5YW1hIFdhcmQsIEt5b3RvLCBKYXBhbiIuKiwKFAoSCaW2zQnqCAFgEcBdhhLyjgDsEhQKEglne8bBwwgBYBG075gTqgTLDQ"
             }
           ],
           "info": {
@@ -408,7 +434,8 @@
             "name": "사가아라시야마역",
             "ja": "嵯峨嵐山駅",
             "lat": 35.0181,
-            "lng": 135.6812
+            "lng": 135.6812,
+            "pid": "ChIJeVL-m_6pAWAR2fDtIzRBWRI"
           }
         },
         {
@@ -422,20 +449,24 @@
             "name": "대나무 숲길",
             "ja": "竹林の小径",
             "lat": 35.017,
-            "lng": 135.6719
+            "lng": 135.6719,
+            "pid": "ChIJrYtcv-urAWAR3XzWvXv8n_s"
           },
           "options": [
             {
               "name": "도게츠교",
-              "ja": "渡月橋"
+              "ja": "渡月橋",
+              "pid": "ChIJd2mRAFMHAWARPSiWJOj4FOw"
             },
             {
               "name": "대나무 숲길",
-              "ja": "竹林の小径"
+              "ja": "竹林の小径",
+              "pid": "ChIJrYtcv-urAWAR3XzWvXv8n_s"
             },
             {
               "name": "텐류지 정원",
-              "ja": "天龍寺"
+              "ja": "天龍寺",
+              "pid": "ChIJk54PuAGqAWARwEgz_9o-nM0"
             }
           ],
           "info": {
@@ -462,7 +493,8 @@
             "ja": "嵐山よしむら",
             "lat": 35.0136,
             "lng": 135.678,
-            "approx": true
+            "approx": true,
+            "pid": "ChIJSwnVXlUHAWARuTjqE7BrW88"
           },
           "info": {
             "summary": "도게츠교 앞 소바집. 국산 메밀 100% 수타 소바",
@@ -488,7 +520,8 @@
             "name": "게아게역",
             "ja": "蹴上駅",
             "lat": 35.0083,
-            "lng": 135.7891
+            "lng": 135.7891,
+            "pid": "ChIJ1aMrUycJAWARbzYgmdbinmA"
           }
         },
         {
@@ -502,7 +535,8 @@
             "name": "난젠지",
             "ja": "南禅寺",
             "lat": 35.0119833,
-            "lng": 135.794389
+            "lng": 135.794389,
+            "pid": "ChIJ_fuXcyEJAWARTQDnx6Q5szg"
           },
           "info": {
             "summary": "커다란 삼문과 경내를 가로지르는 붉은 벽돌 수로각이 볼거리",
@@ -524,7 +558,8 @@
             "name": "교토역",
             "ja": "ジェイアール京都伊勢丹",
             "lat": 34.9858,
-            "lng": 135.7588
+            "lng": 135.7588,
+            "pid": "ChIJu_u7564IAWAR59CKVpnyvOE"
           },
           "info": {
             "summary": "역 안 백화점 지하 식품관과 지하상가에서 실내 구경"
@@ -541,12 +576,14 @@
             {
               "name": "그릴캐피탈 동양정",
               "ja": "グリルキャピタル東洋亭 ポルタ店",
-              "note": "통 토마토 샐러드 & 호일 함박스테이크"
+              "note": "통 토마토 샐러드 & 호일 함박스테이크",
+              "pid": "ChIJF7FjtZsIAWAR38y50-IJHXY"
             },
             {
               "name": "교토 라멘 코지",
               "ja": "京都拉麺小路",
-              "note": "교토역 빌딩 10층 라멘 거리"
+              "note": "교토역 빌딩 10층 라멘 거리",
+              "pid": "ChIJKRpFOpoIAWARfMEVANUDooo"
             }
           ]
         }
@@ -584,7 +621,8 @@
             "name": "나고야역",
             "ja": "名古屋駅",
             "lat": 35.1709,
-            "lng": 136.8816
+            "lng": 136.8816,
+            "pid": "ChIJiYvXlOd2A2ARYxYm-Esg94E"
           }
         },
         {
@@ -601,7 +639,8 @@
             {
               "name": "나인 아워스 나고야역",
               "ja": "ナインアワーズ名古屋駅",
-              "note": "캡슐 호텔"
+              "note": "캡슐 호텔",
+              "pid": "ChIJ1Um9yOd2A2AR7kmEVuAFKfw"
             }
           ]
         },
@@ -616,16 +655,19 @@
             {
               "name": "에키카마 키시멘",
               "ja": "驛釜きしめん",
-              "note": "나고야역 안"
+              "note": "나고야역 안",
+              "pid": "ChIJL1OLked2A2AR6CQojjO0rhc"
             },
             {
               "name": "스미요시",
               "ja": "住よし 名古屋駅",
-              "note": "나고야역 플랫폼의 기시멘"
+              "note": "나고야역 플랫폼의 기시멘",
+              "pid": "ChIJJ96fPVJ3A2AR4LOP9bKCjK0"
             },
             {
               "name": "미소니코미 우동",
-              "note": "붉은 된장 국물에 끓인 단단한 면"
+              "note": "붉은 된장 국물에 끓인 단단한 면",
+              "near": true
             }
           ],
           "info": {
@@ -647,7 +689,8 @@
             "name": "사카에역",
             "ja": "栄駅",
             "lat": 35.1704,
-            "lng": 136.9085
+            "lng": 136.9085,
+            "pid": "ChIJa56NTNFwA2ARYPQaOzszEus"
           }
         },
         {
@@ -662,24 +705,29 @@
             "ja": "名古屋パルコ",
             "lat": 35.1644,
             "lng": 136.9068,
-            "approx": true
+            "approx": true,
+            "pid": "ChIJe7YO2c1wA2ARcRKYiy-HcIY"
           },
           "options": [
             {
               "name": "유니클로",
-              "ja": "ユニクロ 栄"
+              "ja": "ユニクロ 栄",
+              "pid": "ChIJgw4Rk9NwA2ARIb_klqD6zMc"
             },
             {
               "name": "지유(GU)",
-              "ja": "GU 栄"
+              "ja": "GU 栄",
+              "pid": "ChIJqWK4kdNwA2AR5MjZC-k9A_g"
             },
             {
               "name": "에이프(AAPE)",
-              "ja": "AAPE STORE NAGOYA"
+              "ja": "AAPE STORE NAGOYA",
+              "pid": "ChIJsWKGVQBxA2ARx7RDcnnGUt0"
             },
             {
               "name": "베이프(BAPE)",
-              "ja": "BAPE STORE NAGOYA"
+              "ja": "BAPE STORE NAGOYA",
+              "pid": "ChIJAQDbjdJwA2ARWSjdDDw0rnA"
             }
           ],
           "info": {
@@ -699,15 +747,18 @@
           "options": [
             {
               "name": "챠오",
-              "ja": "スパゲッティハウス チャオ"
+              "ja": "スパゲッティハウス チャオ",
+              "pid": "ChIJzTS5B-d2A2AREKi5H-iPWjQ"
             },
             {
               "name": "요코이 스미요시 혼텐",
-              "ja": "スパゲッティハウス ヨコイ 住吉本店"
+              "ja": "スパゲッティハウス ヨコイ 住吉本店",
+              "pid": "ChIJE5xBUNNwA2ARKCqL9nrFL7w"
             },
             {
               "name": "또는 로컬 라멘",
-              "note": "가볍게 마무리"
+              "note": "가볍게 마무리",
+              "near": true
             }
           ],
           "info": {
@@ -742,7 +793,8 @@
             "name": "츄부국제공항 센트레아",
             "ja": "中部国際空港",
             "lat": 34.8584,
-            "lng": 136.8053
+            "lng": 136.8053,
+            "pid": "ChIJzynM7ZN9BGARJQAsbih9mEI"
           },
           "info": {
             "summary": "입국 심사를 마치면 정산 탭에서 '입국 완료'를 눌러 주세요"
@@ -760,18 +812,22 @@
             "name": "나고야역",
             "ja": "名古屋駅",
             "lat": 35.1709,
-            "lng": 136.8816
+            "lng": 136.8816,
+            "pid": "ChIJiYvXlOd2A2ARYxYm-Esg94E"
           },
           "options": [
             {
               "name": "기시멘",
-              "ja": "きしめん 名古屋駅"
+              "ja": "きしめん 名古屋駅",
+              "near": true
             },
             {
-              "name": "에키벤(역 도시락)"
+              "name": "에키벤(역 도시락)",
+              "near": true
             },
             {
-              "name": "편의점"
+              "name": "편의점",
+              "near": true
             }
           ],
           "info": {
@@ -824,20 +880,24 @@
             "ja": "下呂温泉",
             "lat": 35.8085,
             "lng": 137.2445,
-            "approx": true
+            "approx": true,
+            "pid": "ChIJcReqJ7nbAmARONH1hjjKcQk"
           },
           "options": [
             {
               "name": "쿠사카베 아르메리아",
-              "ja": "下呂温泉 くさかべアルメリア"
+              "ja": "下呂温泉 くさかべアルメリア",
+              "pid": "ChIJhYh6m73bAmARdnTWTHxL_1o"
             },
             {
               "name": "보센칸",
-              "ja": "下呂温泉 望川館"
+              "ja": "下呂温泉 望川館",
+              "pid": "ChIJoVdfubzbAmARPX6L95tmKpc"
             },
             {
               "name": "스이메이칸",
-              "ja": "下呂温泉 水明館"
+              "ja": "下呂温泉 水明館",
+              "pid": "ChIJt5yhirjbAmARvInKTpWzY44"
             }
           ],
           "info": {
@@ -856,7 +916,8 @@
             "ja": "下呂温泉街",
             "lat": 35.8085,
             "lng": 137.2445,
-            "approx": true
+            "approx": true,
+            "pid": "ChIJcReqJ7nbAmARONH1hjjKcQk"
           },
           "info": {
             "summary": "일본 3대 명천으로 꼽히는 온천 마을. 거리 간식 먹고 대욕장·노천탕",
@@ -878,11 +939,13 @@
           "mode": "함께",
           "options": [
             {
-              "name": "숙소 가이세키 석식"
+              "name": "숙소 가이세키 석식",
+              "near": true
             },
             {
               "name": "시내 히다규 야키니쿠·스테이크",
-              "ja": "下呂 飛騨牛 焼肉"
+              "ja": "下呂 飛騨牛 焼肉",
+              "near": true
             }
           ],
           "info": {
@@ -928,17 +991,20 @@
             "ja": "下呂温泉合掌村",
             "lat": 35.8115,
             "lng": 137.2478,
-            "approx": true
+            "approx": true,
+            "pid": "ChIJsVLue8rbAmARKqH1M8WxzhU"
           },
           "options": [
             {
               "name": "온천 거리",
-              "ja": "下呂温泉街"
+              "ja": "下呂温泉街",
+              "pid": "ChIJcReqJ7nbAmARONH1hjjKcQk"
             },
             {
               "name": "게로 온천 합장마을",
               "ja": "下呂温泉合掌村",
-              "note": "옮겨 온 갓쇼즈쿠리 초가집 마을"
+              "note": "옮겨 온 갓쇼즈쿠리 초가집 마을",
+              "pid": "ChIJsVLue8rbAmARKqH1M8WxzhU"
             }
           ]
         },
@@ -992,7 +1058,8 @@
             "name": "야바초",
             "ja": "矢場町駅",
             "lat": 35.16357,
-            "lng": 136.90885
+            "lng": 136.90885,
+            "pid": "ChIJS74QX85wA2AR2_eMCHoZcC4"
           },
           "info": {
             "summary": "체크인 전이라 짐만 맡기고 늦은 점심"
@@ -1008,11 +1075,13 @@
           "options": [
             {
               "name": "센주",
-              "ja": "千寿 天むす"
+              "ja": "千寿 天むす",
+              "pid": "ChIJkTeQjctwA2ARRJGO6eLm0vE"
             },
             {
               "name": "지라이야",
-              "ja": "地雷也 天むす"
+              "ja": "地雷也 天むす",
+              "pid": "ChIJq6qqcd12A2ARgUb5pcJO24g"
             }
           ],
           "info": {
@@ -1033,7 +1102,8 @@
             "name": "야바초",
             "ja": "矢場町駅",
             "lat": 35.16357,
-            "lng": 136.90885
+            "lng": 136.90885,
+            "pid": "ChIJS74QX85wA2AR2_eMCHoZcC4"
           }
         },
         {
@@ -1048,7 +1118,8 @@
             "ja": "矢場とん 矢場町本店",
             "lat": 35.1626,
             "lng": 136.9068,
-            "approx": true
+            "approx": true,
+            "pid": "ChIJeUhI_NNxA2ARSBP5UM663A0"
           },
           "info": {
             "summary": "진한 붉은 된장 소스를 얹은 나고야 정통 돈카츠",
@@ -1068,7 +1139,8 @@
             "name": "야바초",
             "ja": "矢場町駅",
             "lat": 35.16357,
-            "lng": 136.90885
+            "lng": 136.90885,
+            "pid": "ChIJS74QX85wA2AR2_eMCHoZcC4"
           },
           "info": {
             "summary": "건욱 KE2133 18:55 센트레아 도착 → 메이테쓰로 이동해 20시 전후 합류 예정"
@@ -1083,15 +1155,18 @@
           "mode": "자유",
           "options": [
             {
-              "name": "편의점 털이"
+              "name": "편의점 털이",
+              "near": true
             },
             {
               "name": "테바사키",
-              "note": "닭날개 튀김"
+              "note": "닭날개 튀김",
+              "near": true
             },
             {
               "name": "철판 야키류",
-              "note": "오코노미야키·야키소바·타코야키"
+              "note": "오코노미야키·야키소바·타코야키",
+              "near": true
             }
           ],
           "info": {
@@ -1120,14 +1195,17 @@
           "options": [
             {
               "name": "코메다 커피 야바초점",
-              "ja": "コメダ珈琲店 矢場町"
+              "ja": "コメダ珈琲店 矢場町",
+              "pid": "ChIJK_bJes5wA2ARMDvtPkl6naY"
             },
             {
               "name": "코메다 커피 사카에점",
-              "ja": "コメダ珈琲店 栄"
+              "ja": "コメダ珈琲店 栄",
+              "pid": "ChIJu8qti8BxA2ARfEJOzw9ku4E"
             },
             {
-              "name": "편의점"
+              "name": "편의점",
+              "near": true
             }
           ],
           "info": {
@@ -1146,7 +1224,8 @@
             "name": "메이테쓰 버스센터",
             "ja": "名鉄バスセンター",
             "lat": 35.168528,
-            "lng": 136.88417
+            "lng": 136.88417,
+            "pid": "ChIJVVVV4t12A2ARuGHeruHGtx8"
           },
           "move": {
             "by": "직행 고속버스",
@@ -1167,7 +1246,8 @@
             "name": "나가시마 스파랜드",
             "ja": "ナガシマスパーランド",
             "lat": 35.029698,
-            "lng": 136.730014
+            "lng": 136.730014,
+            "pid": "ChIJ9dcckoyEA2ARARABNVbmkK8"
           },
           "info": {
             "summary": "개장하자마자 핵심 롤러코스터부터 집중 공략",
@@ -1190,7 +1270,8 @@
             "ja": "三井アウトレットパーク ジャズドリーム長島",
             "lat": 35.0336,
             "lng": 136.7262,
-            "approx": true
+            "approx": true,
+            "pid": "ChIJRZIHWvKEA2ARNqYtMjSNIGA"
           },
           "info": {
             "summary": "푸드코트 점심 후 집합 시간만 정하고 자유 쇼핑",
@@ -1220,7 +1301,8 @@
             "ja": "湯あみの島",
             "lat": 35.0275,
             "lng": 136.7338,
-            "approx": true
+            "approx": true,
+            "pid": "ChIJUZsCz4uEA2ARZk1qMwedM7U"
           },
           "info": {
             "summary": "놀이기구와 쇼핑 피로를 푸는 당일치기 노천온천",
@@ -1241,19 +1323,23 @@
             {
               "name": "세카이노 야마짱 본점",
               "ja": "世界の山ちゃん 本店",
-              "note": "후추 듬뿍 테바사키"
+              "note": "후추 듬뿍 테바사키",
+              "pid": "ChIJp0yes9pwA2ARC4GsdK2ts1Y"
             },
             {
               "name": "후라이보",
               "ja": "風来坊 栄",
-              "note": "원조로 알려진 테바사키"
+              "note": "원조로 알려진 테바사키",
+              "pid": "ChIJ1ylRlc9wA2AR_Lm-xIVSqCk"
             },
             {
               "name": "철판 야키류",
-              "note": "오코노미야키·야키소바·타코야키"
+              "note": "오코노미야키·야키소바·타코야키",
+              "near": true
             },
             {
-              "name": "편의점"
+              "name": "편의점",
+              "near": true
             }
           ],
           "info": {
@@ -1280,11 +1366,13 @@
           "options": [
             {
               "name": "코메다 커피 야바초점",
-              "ja": "コメダ珈琲店 矢場町"
+              "ja": "コメダ珈琲店 矢場町",
+              "pid": "ChIJK_bJes5wA2ARMDvtPkl6naY"
             },
             {
               "name": "코메다 커피 사카에점",
-              "ja": "コメダ珈琲店 栄"
+              "ja": "コメダ珈琲店 栄",
+              "pid": "ChIJu8qti8BxA2ARfEJOzw9ku4E"
             }
           ]
         },
@@ -1299,9 +1387,9 @@
           "place": {
             "name": "비와지마역",
             "ja": "枇杷島駅",
-            "lat": 35.1919,
-            "lng": 136.8726,
-            "approx": true
+            "lat": 35.1996,
+            "lng": 136.8612,
+            "pid": "ChIJY1wFmc11A2ARHSqjFGfz21k"
           },
           "move": {
             "by": "지하철 → 나고야역 → JR"
@@ -1320,9 +1408,9 @@
           "place": {
             "name": "비와지마역",
             "ja": "枇杷島駅",
-            "lat": 35.1919,
-            "lng": 136.8726,
-            "approx": true
+            "lat": 35.1996,
+            "lng": 136.8612,
+            "pid": "ChIJY1wFmc11A2ARHSqjFGfz21k"
           },
           "info": {
             "summary": "비와지마역 동쪽 출구에서 공장 무료 셔틀 탑승",
@@ -1341,9 +1429,9 @@
           "place": {
             "name": "기린맥주 나고야 공장",
             "ja": "キリンビール名古屋工場",
-            "lat": 35.2019,
-            "lng": 136.8526,
-            "approx": true
+            "lat": 35.2097,
+            "lng": 136.8531,
+            "pid": "ChIJgXtvb7t1A2AR7lkSFQu6BAY"
           },
           "info": {
             "summary": "이치방시보리 맥주 공정 견학 후 테이스팅. 11:40 셔틀로 복귀",
@@ -1372,17 +1460,20 @@
             "ja": "ひつまぶし名古屋 備長 ラシック店",
             "lat": 35.1688,
             "lng": 136.9072,
-            "approx": true
+            "approx": true,
+            "pid": "ChIJo_LRKtJwA2ARzVQBOurknXQ"
           },
           "options": [
             {
               "name": "빈쵸 라시크점",
               "ja": "ひつまぶし名古屋 備長 ラシック店",
-              "note": "사카에 라시크 7층"
+              "note": "사카에 라시크 7층",
+              "pid": "ChIJo_LRKtJwA2ARzVQBOurknXQ"
             },
             {
               "name": "마루야 본점",
-              "ja": "まるや本店"
+              "ja": "まるや本店",
+              "pid": "ChIJDcxFked2A2ARKoF3INiy4CY"
             }
           ],
           "info": {
@@ -1404,32 +1495,39 @@
             "ja": "大須商店街",
             "lat": 35.1594,
             "lng": 136.9005,
-            "approx": true
+            "approx": true,
+            "pid": "ChIJZdlrqMxwA2ARpJpFJF45vgg"
           },
           "options": [
             {
               "name": "유니클로",
-              "ja": "ユニクロ 栄"
+              "ja": "ユニクロ 栄",
+              "pid": "ChIJgw4Rk9NwA2ARIb_klqD6zMc"
             },
             {
               "name": "지유(GU)",
-              "ja": "GU 栄"
+              "ja": "GU 栄",
+              "pid": "ChIJqWK4kdNwA2AR5MjZC-k9A_g"
             },
             {
               "name": "에이프(AAPE)",
-              "ja": "AAPE STORE NAGOYA"
+              "ja": "AAPE STORE NAGOYA",
+              "pid": "ChIJsWKGVQBxA2ARx7RDcnnGUt0"
             },
             {
               "name": "베이프(BAPE)",
-              "ja": "BAPE STORE NAGOYA"
+              "ja": "BAPE STORE NAGOYA",
+              "pid": "ChIJAQDbjdJwA2ARWSjdDDw0rnA"
             },
             {
               "name": "나고야 파르코",
-              "ja": "名古屋パルコ"
+              "ja": "名古屋パルコ",
+              "pid": "ChIJe7YO2c1wA2ARcRKYiy-HcIY"
             },
             {
               "name": "돈키호테 사카에 본점",
-              "ja": "ドン・キホーテ 栄本店"
+              "ja": "ドン・キホーテ 栄本店",
+              "pid": "ChIJg23hatRwA2ARD1FhEcQbp30"
             }
           ],
           "info": {
@@ -1451,10 +1549,12 @@
           "meetup": true,
           "options": [
             {
-              "name": "사카에·야바초 야키니쿠"
+              "name": "사카에·야바초 야키니쿠",
+              "near": true
             },
             {
-              "name": "이자카야"
+              "name": "이자카야",
+              "near": true
             }
           ]
         },
@@ -1509,7 +1609,8 @@
             "name": "야바초역",
             "ja": "矢場町駅",
             "lat": 35.16357,
-            "lng": 136.90885
+            "lng": 136.90885,
+            "pid": "ChIJS74QX85wA2AR2_eMCHoZcC4"
           }
         },
         {
@@ -1528,7 +1629,8 @@
             "name": "가나야마역",
             "ja": "金山駅",
             "lat": 35.1428,
-            "lng": 136.9009
+            "lng": 136.9009,
+            "pid": "ChIJm_RJjVJ3A2ARqM0CxPce7gI"
           }
         },
         {
@@ -1543,7 +1645,8 @@
             "name": "츄부국제공항 센트레아 제1터미널",
             "ja": "中部国際空港 第1ターミナル",
             "lat": 34.8584,
-            "lng": 136.8053
+            "lng": 136.8053,
+            "pid": "ChIJd28cEY59BGARr7zCl8bhf5k"
           },
           "info": {
             "summary": "08:20 도착, 08:40부터 항공사 체크인과 출국 수속",
@@ -1609,7 +1712,8 @@
             "name": "츄부국제공항 센트레아",
             "ja": "中部国際空港",
             "lat": 34.8584,
-            "lng": 136.8053
+            "lng": 136.8053,
+            "pid": "ChIJzynM7ZN9BGARJQAsbih9mEI"
           },
           "info": {
             "tips": [
