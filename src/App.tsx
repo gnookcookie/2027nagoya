@@ -4,7 +4,7 @@ import infoData from './data/info.json'
 import flightData from './data/flights.json'
 import type { Flight, Info, Trip, TripEvent } from './types'
 import { getNow } from './lib/time'
-import { readView, visibleDays } from './lib/view'
+import { viewOf, visibleDays } from './lib/view'
 import { Schedule } from './components/Schedule'
 import { PlaceSheet } from './components/PlaceSheet'
 import { TabBar, type Tab } from './components/TabBar'
@@ -21,7 +21,16 @@ const ME_KEY = 'trip.me'
 
 export default function App() {
   const now = useMemo(getNow, [])
-  const view = useMemo(readView, [])
+  // '나는 누구'에서 진욱을 고른 폰은 본인 화면(9일 전체), 나머지는 일행 화면(5일차부터)
+  const [me, setMe] = useState<string | null>(() => {
+    try {
+      // 예전 열쇠 방식으로 본인 화면이던 폰은 진욱으로 이어서
+      return localStorage.getItem(ME_KEY) ?? (localStorage.getItem('trip.owner') === '1' ? 'me' : null)
+    } catch {
+      return null
+    }
+  })
+  const view = viewOf(me)
   const days = useMemo(() => visibleDays(trip, view), [view])
   // 일행 화면에서는 합류 이후 날짜의 항공편만
   const flights = useMemo(() => (view === 'group' ? allFlights.filter((f) => days.some((d) => d.date === f.date)) : allFlights), [view, days])
@@ -31,13 +40,6 @@ export default function App() {
   const [tab, setTab] = useState<Tab>('schedule')
   const [sheet, setSheet] = useState<TripEvent | null>(null)
   const [focusId, setFocusId] = useState<string | null>(null)
-  const [me, setMe] = useState<string | null>(() => {
-    try {
-      return localStorage.getItem(ME_KEY) ?? (view === 'owner' ? 'me' : null)
-    } catch {
-      return view === 'owner' ? 'me' : null
-    }
-  })
   const [msg, setMsg] = useState<string | null>(null)
   const timer = useRef<number | undefined>(undefined)
   const day = days.find((d) => d.day === dayNo) ?? days[0]
@@ -47,10 +49,12 @@ export default function App() {
     window.clearTimeout(timer.current)
     timer.current = window.setTimeout(() => setMsg(null), 2400)
   }, [])
-  const pickMe = (id: string) => {
+  const pickMe = (id: string | null) => {
     setMe(id)
     try {
-      localStorage.setItem(ME_KEY, id)
+      if (id) localStorage.setItem(ME_KEY, id)
+      else localStorage.removeItem(ME_KEY)
+      localStorage.removeItem('trip.owner')
     } catch {
       /* 무시 */
     }

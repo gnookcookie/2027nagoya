@@ -13,7 +13,7 @@ interface Props {
   members: Member[]
   flights: Flight[]
   me: string | null
-  onPickMe: (id: string) => void
+  onPickMe: (id: string | null) => void
   toast: (msg: string) => void
 }
 
@@ -93,6 +93,12 @@ export function MoneyTab({ members, flights, me, onPickMe, toast }: Props) {
         {isShared() ? (syncing ? '구글 시트와 맞추는 중…' : syncedAt ? `구글 시트 연결됨 · ${syncedAt.toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })} 기준` : '구글 시트 연결됨') : '구글 시트 연결 전 · 지금은 이 폰에만 저장돼요'}
         {isShared() && <button className="link-btn inline" onClick={refresh} disabled={syncing}>새로고침</button>}
       </p>
+      {me && (
+        <p className="muted small whoami">
+          나: <b>{name(me)}</b>
+          <button className="link-btn inline" onClick={() => onPickMe(null)}>다른 사람으로 바꾸기</button>
+        </p>
+      )}
 
       {!me && (
         <section className="card who-card">
