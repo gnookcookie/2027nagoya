@@ -70,7 +70,7 @@ export default function App() {
         )}
         {tab === 'map' && (
           <Suspense fallback={<div className="map-loading">지도 불러오는 중…</div>}>
-            <MapView day={day} focusId={focusId} onOpen={setSheet} onFocus={onFocus} />
+            <MapView day={day} prev={trip.days.find((d) => d.day === day.day - 1)} view={view} groupFromDay={trip.groupFromDay} focusId={focusId} onOpen={setSheet} onFocus={onFocus} />
           </Suspense>
         )}
         {tab === 'money' && <MoneyTab members={trip.members} flights={allFlights} me={me} onPickMe={pickMe} toast={toast} />}

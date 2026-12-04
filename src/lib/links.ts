@@ -25,3 +25,14 @@ export function directionsUrl(p: Target, mode: 'transit' | 'walking' | 'driving'
   const pid = p.pid ? `&destination_place_id=${encodeURIComponent(p.pid)}` : ''
   return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(query(p))}${pid}&travelmode=${mode}`
 }
+
+/** 동선의 한 구간: 앞 장소에서 이 장소까지 구글 지도 길찾기 */
+export function legUrl(
+  from: { lat: number; lng: number },
+  to: { lat: number; lng: number; place?: Target },
+  mode: 'transit' | 'walking' | 'driving',
+) {
+  const dest = to.place ? encodeURIComponent(query(to.place)) : `${to.lat},${to.lng}`
+  const pid = to.place?.pid ? `&destination_place_id=${encodeURIComponent(to.place.pid)}` : ''
+  return `https://www.google.com/maps/dir/?api=1&origin=${from.lat},${from.lng}&destination=${dest}${pid}&travelmode=${mode}`
+}

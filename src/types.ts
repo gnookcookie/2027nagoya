@@ -59,6 +59,8 @@ export interface Day {
   base: string
   /** 날짜 대표 사진으로 쓸 일정 ID */
   cover?: string
+  /** 그날 밤 묵는 곳: 지도 동선의 도착점, 다음 날의 출발점 */
+  stay?: { name: string; lat: number; lng: number }
   events: TripEvent[]
 }
 

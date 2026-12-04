@@ -139,6 +139,7 @@ a { color: inherit; text-decoration: none; }
 .btn.small { height: 44px; font-size: 13px; }
 .btn.small.dark { background: var(--ink); color: #fff; }
 .mcard .btn.small { background: rgba(255,255,255,.85); }
+.mcard .btn.small.dark { background: var(--ink); color: #fff; }
 .link-btn { border: 0; background: none; color: var(--accent); font-size: 14px; font-weight: 700; padding: 8px 0; }
 
 /* ── 지도 ── */
@@ -332,3 +333,17 @@ a { color: inherit; text-decoration: none; }
 .chk-text strong em { font-style: normal; font-size: 11px; font-weight: 700; color: #6B7280; background: #EEF1F7; border-radius: 6px; padding: 1px 6px; margin-left: 6px; text-decoration: none; display: inline-block; }
 .chk-text span { font-size: 12.5px; color: #6B7280; }
 .chk-link { flex: 0 0 auto; padding: 8px 12px; border-radius: 12px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 700; text-decoration: none; }
+
+/* 지도 동선: 출발·도착, 구간 이름표 */
+.pin.anchor, .mnum.anchor { width: auto; padding: 0 8px; background: var(--ink); color: #fff; border-color: #fff; font-size: 12px; }
+.pin.anchor.end { background: #22A06B; }
+.mnum.anchor { background: #22A06B; border-color: #22A06B; }
+.leg-label { background: #fff; border-radius: 999px; padding: 4px 9px; font-size: 11.5px; font-weight: 800; white-space: nowrap; box-shadow: 0 2px 8px rgba(17,24,39,.18); border: 2px solid currentColor; pointer-events: none; max-width: 220px; overflow: hidden; text-overflow: ellipsis; }
+.leg-label.transit { color: #6D3FD8; }
+.leg-label.car { color: #C25F0C; }
+.mcard-leg { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: #374151; }
+.mcard-leg i { width: 14px; height: 4px; border-radius: 2px; flex: 0 0 auto; }
+.mcard-btns { display: grid; grid-template-columns: 1fr 1.6fr; gap: 6px; }
+.mcard-btns .btn.small { height: 40px; }
+.mcard.end-card { background: #fff; }
+.mcard.end-card .mcard-btns { grid-template-columns: 1fr; }
