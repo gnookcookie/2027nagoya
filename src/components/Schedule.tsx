@@ -32,7 +32,7 @@ export function Schedule({ days, day, now, view, flights, members, me, onPickDay
     <div className="screen">
       <header className="sch-head">
         <div className="sch-daynum">
-          <span className="sch-num">{day.day}</span>
+          <span className="sch-num">{day.label ?? day.day}</span>
           <span className="sch-unit">일차</span>
         </div>
         <div className="sch-meta">
@@ -50,7 +50,7 @@ export function Schedule({ days, day, now, view, flights, members, me, onPickDay
             onClick={() => onPickDay(d.day)}
             aria-pressed={d.day === day.day}
           >
-            <b>{d.day}</b>
+            <b>{d.label ?? d.day}</b>
             <small>{Number(d.date.slice(5, 7))}/{Number(d.date.slice(8))}</small>
           </button>
         ))}
@@ -58,7 +58,7 @@ export function Schedule({ days, day, now, view, flights, members, me, onPickDay
 
       {cover && (
         <figure className="cover">
-          <img src={cover.src} alt={`${day.day}일차 ${day.title}`} />
+          <img src={cover.src} alt={`${day.label ?? day.day}일차 ${day.title}`} />
         </figure>
       )}
 

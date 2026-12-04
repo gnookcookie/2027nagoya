@@ -243,7 +243,7 @@ export function MapView({ day, prev, view, groupFromDay, focusId, onOpen, onFocu
       <div ref={box} className="map" />
       <div className="map-top">
         <div className="map-title">
-          <strong>{day.day}일차 동선</strong>
+          <strong>{day.label ?? day.day}일차 동선</strong>
           <span>{stops.length}곳 · 집합 {stops.filter((s) => s.event?.meetup).length}번</span>
         </div>
         <button className={`icon-btn float ${locating ? 'on' : ''}`} onClick={toggleLocate} aria-label="내 위치 보기 (나만 보임)" aria-pressed={locating}>

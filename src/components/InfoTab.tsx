@@ -93,7 +93,7 @@ export function InfoTab({ info, flights, members, me, view, groupFromDay, day9, 
         <h2>교통편</h2>
         {transports.map((t, i) => (
           <article key={i} className="card row-card">
-            <span className="daychip">{t.day}일</span>
+            <span className="daychip">{t.day - fromDay + 1}일차</span>
             <div>
               <strong>{t.title}</strong>
               <p className="muted small">{t.detail}</p>

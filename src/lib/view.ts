@@ -9,6 +9,7 @@ export function visibleDays(trip: Trip, view: 'owner' | 'group'): Day[] {
   const days = view === 'group' ? trip.days.filter((d) => d.day >= trip.groupFromDay) : trip.days
   return days.map((d) => ({
     ...d,
+    label: view === 'group' ? d.day - trip.groupFromDay + 1 : d.day,
     events: d.events.filter((e: TripEvent) => (view === 'group' ? e.who !== 'owner' : true)),
   }))
 }

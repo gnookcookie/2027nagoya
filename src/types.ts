@@ -52,6 +52,8 @@ export interface TripEvent {
 
 export interface Day {
   day: number
+  /** 화면에 보이는 일차 (일행 화면은 합류일이 1일차) */
+  label?: number
   date: string // 'YYYY-MM-DD'
   weekday: string
   segment: Segment
