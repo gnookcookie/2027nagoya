@@ -117,3 +117,21 @@
 | `d9-03.jpg` | 07:45 메이테쓰 공항선 특급 → 센트레아 | [金山駅](https://www.google.com/maps/search/?api=1&query=%E9%87%91%E5%B1%B1%E9%A7%85) |
 | `d9-04.jpg` | 08:20 체크인 · 세관 환급 확인 · 출국 심사 | [中部国際空港 第1ターミナル](https://www.google.com/maps/search/?api=1&query=%E4%B8%AD%E9%83%A8%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF%20%E7%AC%AC1%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB) |
 | `d9-09.jpg` | 오후 공항 이동 · 오후 항공편 귀국 | [中部国際空港](https://www.google.com/maps/search/?api=1&query=%E4%B8%AD%E9%83%A8%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF) |
+
+
+## 12/4 일정 수정으로 새로 필요한 사진
+
+파일 이름 규칙은 위와 같아요. 8일차 사진은 번호가 바뀌어서 제가 이미 옮겨 두었습니다.
+
+| 파일 이름 | 일정 | 구글 지도에서 찾을 장소 |
+|---|---|---|
+| `d1-03-opt-1.jpg` | 1일차 숙소 후보 · KOKO HOTEL | [KOKO HOTEL 神戸三宮](https://www.google.com/maps/search/?api=1&query=KOKO%20HOTEL%20%E7%A5%9E%E6%88%B8%E4%B8%89%E5%AE%AE) |
+| `d1-05-opt-4.jpg` | 1일차 난킨마치 · 윤윤 야키 쇼롱포 | [YUNYUN 南京町](https://www.google.com/maps/search/?api=1&query=YUNYUN%20%E5%8D%97%E4%BA%AC%E7%94%BA) |
+| `d2-02-opt-0.jpg` | 2일차 고베규 런치 · 이시다 본점 | [神戸牛ステーキ Ishida. 本店](https://www.google.com/maps/search/?api=1&query=%E7%A5%9E%E6%88%B8%E7%89%9B%E3%82%B9%E3%83%86%E3%83%BC%E3%82%AD%20Ishida.%20%E6%9C%AC%E5%BA%97) |
+| `d2-04-opt-1.jpg` | 2~3일차 숙소 후보 · 알몬트 호텔 교토 | [アルモントホテル京都](https://www.google.com/maps/search/?api=1&query=%E3%82%A2%E3%83%AB%E3%83%A2%E3%83%B3%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB%E4%BA%AC%E9%83%BD) |
+| `d4-03-opt-0.jpg` | 4일차 숙소 후보 · 나인 아워스 나고야역 | [ナインアワーズ名古屋駅](https://www.google.com/maps/search/?api=1&query=%E3%83%8A%E3%82%A4%E3%83%B3%E3%82%A2%E3%83%AF%E3%83%BC%E3%82%BA%E5%90%8D%E5%8F%A4%E5%B1%8B%E9%A7%85) |
+| `d5-05-opt-0.jpg` | 5일차 숙소 후보 · 쿠사카베 아르메리아 | [下呂温泉 くさかべアルメリア](https://www.google.com/maps/search/?api=1&query=%E4%B8%8B%E5%91%82%E6%B8%A9%E6%B3%89%20%E3%81%8F%E3%81%95%E3%81%8B%E3%81%B9%E3%82%A2%E3%83%AB%E3%83%A1%E3%83%AA%E3%82%A2) |
+| `d5-05-opt-1.jpg` | 5일차 숙소 후보 · 보센칸 | [下呂温泉 望川館](https://www.google.com/maps/search/?api=1&query=%E4%B8%8B%E5%91%82%E6%B8%A9%E6%B3%89%20%E6%9C%9B%E5%B7%9D%E9%A4%A8) |
+| `d5-05-opt-2.jpg` | 5일차 숙소 후보 · 스이메이칸 | [下呂温泉 水明館](https://www.google.com/maps/search/?api=1&query=%E4%B8%8B%E5%91%82%E6%B8%A9%E6%B3%89%20%E6%B0%B4%E6%98%8E%E9%A4%A8) |
+| `d8-02.jpg` | 8일차 09:15 숙소 출발 → JR 비와지마역 | [枇杷島駅](https://www.google.com/maps/search/?api=1&query=%E6%9E%87%E6%9D%B7%E5%B3%B6%E9%A7%85) |
+| `d8-04.jpg` | 8일차 10:10 기린맥주 공장 견학 | [キリンビール名古屋工場](https://www.google.com/maps/search/?api=1&query=%E3%82%AD%E3%83%AA%E3%83%B3%E3%83%93%E3%83%BC%E3%83%AB%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B7%A5%E5%A0%B4) |

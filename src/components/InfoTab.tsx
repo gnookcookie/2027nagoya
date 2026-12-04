@@ -48,6 +48,20 @@ export function InfoTab({ info, flights, members, me, view, groupFromDay, day9, 
             <strong className="card-title">{h.name}</strong>
             {h.ja && <span className="ja">{h.ja}</span>}
             {h.note && <span className="muted small">{h.note}</span>}
+            {h.candidates?.map((c) => (
+              <div key={c.name} className="cand">
+                <strong>{c.name}</strong>
+                {c.ja && <span className="ja">{c.ja}</span>}
+                {c.note && <span className="muted small">{c.note}</span>}
+                {c.ja && (
+                  <div className="btn-row three">
+                    <button className="btn small" onClick={() => copy(c.ja!, '일본어 이름')}>이름 복사</button>
+                    <a className="btn small" href={viewUrl({ name: c.name, ja: c.ja })} target="_blank" rel="noreferrer"><IconMap /> 지도</a>
+                    <a className="btn small dark" href={directionsUrl({ name: c.name, ja: c.ja })} target="_blank" rel="noreferrer"><IconNav /> 길찾기</a>
+                  </div>
+                )}
+              </div>
+            ))}
             {h.ja && (
               <div className="btn-row three">
                 <button className="btn small" onClick={() => copy(h.ja!, '일본어 이름')}>이름 복사</button>

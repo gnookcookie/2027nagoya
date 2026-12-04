@@ -77,6 +77,7 @@ export interface Hotel {
   area: string
   fromDay: number
   note?: string
+  candidates?: { name: string; ja?: string; note?: string }[]
 }
 
 export interface Transport {

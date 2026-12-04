@@ -90,11 +90,11 @@
       "dir": "back",
       "date": "2027-01-28",
       "airline": "진에어",
-      "code": "LJ294",
+      "code": "LJ292",
       "from": "나고야 센트레아",
       "to": "인천",
-      "dep": "18:30",
-      "arr": "20:55",
+      "dep": "20:00",
+      "arr": "22:05",
       "confirmed": false
     },
     {
