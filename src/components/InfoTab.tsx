@@ -4,6 +4,7 @@ import { FlightList } from './FlightCard'
 import { groupFlights } from '../lib/flights'
 import { directionsUrl, viewUrl } from '../lib/links'
 import { copyText } from '../lib/copy'
+import { unlockOwner } from '../lib/view'
 import { IconMap, IconNav } from './Icons'
 
 interface Props {
@@ -134,6 +135,19 @@ export function InfoTab({ info, flights, members, me, view, groupFromDay, day9, 
       </section>
 
       <Memo toast={toast} />
+      {view === 'group' && (
+        <button
+          className="link-btn owner-unlock"
+          onClick={() => {
+            const k = window.prompt('본인 화면 열쇠를 입력하세요')
+            if (k == null) return
+            if (unlockOwner(k)) location.reload()
+            else toast('열쇠가 맞지 않아요')
+          }}
+        >
+          본인 화면으로 열기
+        </button>
+      )}
     </div>
   )
 }

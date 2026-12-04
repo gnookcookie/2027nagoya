@@ -16,24 +16,30 @@ function fnv(s: string) {
 
 /**
  * 기본은 일행 화면(5일차부터).
- * 본인 폰에서 ?k=열쇠 링크를 한 번 열면 그 폰은 계속 본인 화면으로 기억된다.
- * 열쇠는 기억한 뒤 주소창에서 지운다.
+ * 본인 폰에서 ?k=열쇠 링크를 열면 그 브라우저는 계속 본인 화면으로 기억된다.
+ * 홈 화면 앱은 브라우저와 저장 공간이 따로라(특히 아이폰),
+ * 앱 안 '교통·숙소' 맨 아래 '본인 화면으로 열기'에서 열쇠를 한 번 입력한다.
  */
 export function readView(): 'owner' | 'group' {
-  const params = new URLSearchParams(location.search)
-  const k = params.get('k')
+  const k = new URLSearchParams(location.search).get('k')
   try {
     localStorage.removeItem('trip.view') // 예전 ?view= 방식의 흔적
     if (k && fnv(k) === OWNER_HASH) localStorage.setItem(KEY, '1')
-    if (k !== null) {
-      params.delete('k')
-      const q = params.toString()
-      history.replaceState(null, '', location.pathname + (q ? `?${q}` : '') + location.hash)
-    }
     return localStorage.getItem(KEY) === '1' ? 'owner' : 'group'
   } catch {
     return k && fnv(k) === OWNER_HASH ? 'owner' : 'group'
   }
+}
+
+/** 앱 안에서 열쇠를 직접 입력해 본인 화면으로 바꾸기. 맞으면 true */
+export function unlockOwner(key: string): boolean {
+  if (fnv(key.trim()) !== OWNER_HASH) return false
+  try {
+    localStorage.setItem(KEY, '1')
+  } catch {
+    return false
+  }
+  return true
 }
 
 export function visibleDays(trip: Trip, view: 'owner' | 'group'): Day[] {

@@ -347,3 +347,4 @@ a { color: inherit; text-decoration: none; }
 .mcard-btns .btn.small { height: 40px; }
 .mcard.end-card { background: #fff; }
 .mcard.end-card .mcard-btns { grid-template-columns: 1fr; }
+.owner-unlock { display: block; margin: 24px auto 8px; color: #9CA3AF; font-size: 12px; font-weight: 600; }
