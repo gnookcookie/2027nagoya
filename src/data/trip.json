@@ -1031,29 +1031,29 @@
         },
         {
           "id": "d6-11",
-          "start": "13:30",
-          "end": "13:50",
-          "title": "숙소 짐 보관",
+          "start": "13:15",
+          "end": "13:30",
+          "title": "나고야역 코인로커에 짐 보관",
           "kind": "숙소",
           "mode": "함께",
           "place": {
-            "name": "비바 아파트 야바초 (에어비앤비)",
-            "ja": "愛知県名古屋市中区栄5丁目12-30",
-            "lat": 35.16376,
-            "lng": 136.91116,
-            "pid": "ChIJRWSEE89wA2ARfwVmqYQiY80"
+            "name": "나고야역",
+            "ja": "名古屋駅",
+            "lat": 35.170915,
+            "lng": 136.881537,
+            "pid": "ChIJiYvXlOd2A2ARYxYm-Esg94E"
           },
           "info": {
-            "summary": "체크인(16:00) 전이라 짐만 두고 늦은 점심",
+            "summary": "렌터카 반납하고 바로 역 코인로커에 짐 맡기기",
             "tips": [
-              "에어비앤비라 체크인 전에 짐을 둘 수 있는지 호스트에게 미리 확인"
+              "큰 캐리어용 로커는 빨리 차니 바로 찾기"
             ]
           }
         },
         {
           "id": "d6-06",
-          "start": "14:00",
-          "end": "15:00",
+          "start": "13:30",
+          "end": "14:30",
           "title": "텐무스 늦은 점심",
           "kind": "식사",
           "mode": "함께",
@@ -1061,12 +1061,14 @@
             {
               "name": "센주",
               "ja": "千寿 天むす",
-              "pid": "ChIJkTeQjctwA2ARRJGO6eLm0vE"
+              "pid": "ChIJkTeQjctwA2ARRJGO6eLm0vE",
+              "note": "오스 본점 · 숙소 쪽"
             },
             {
               "name": "지라이야",
               "ja": "地雷也 天むす",
-              "pid": "ChIJq6qqcd12A2ARgUb5pcJO24g"
+              "pid": "ChIJq6qqcd12A2ARgUb5pcJO24g",
+              "note": "나고야역 다카시마야 지하 1층"
             }
           ],
           "info": {
@@ -1074,6 +1076,47 @@
             "tips": [
               "저녁 미소카츠를 위해 조금만"
             ]
+          }
+        },
+        {
+          "id": "d6-12",
+          "start": "14:30",
+          "end": "15:30",
+          "title": "나고야역 주변 자유 시간",
+          "kind": "관광",
+          "mode": "자유",
+          "place": {
+            "name": "나고야역",
+            "ja": "名古屋駅",
+            "lat": 35.170915,
+            "lng": 136.881537,
+            "pid": "ChIJiYvXlOd2A2ARYxYm-Esg94E"
+          },
+          "info": {
+            "summary": "체크인(16:00) 전까지 역 근처에서 자유롭게"
+          }
+        },
+        {
+          "id": "d6-13",
+          "start": "15:30",
+          "end": "16:00",
+          "title": "짐 찾아서 야바초로 이동",
+          "kind": "이동",
+          "mode": "함께",
+          "meetup": true,
+          "place": {
+            "name": "야바초역",
+            "ja": "矢場町駅",
+            "lat": 35.16357,
+            "lng": 136.90885,
+            "pid": "ChIJS74QX85wA2AR2_eMCHoZcC4"
+          },
+          "move": {
+            "by": "지하철 히가시야마선 → 사카에, 메이조선 → 야바초",
+            "duration": "약 15분"
+          },
+          "info": {
+            "summary": "코인로커에서 짐 찾고 지하철로 숙소까지"
           }
         },
         {
