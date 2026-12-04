@@ -63,6 +63,8 @@ function legText(s: Segment, path: [number, number][]) {
 
 interface Props {
   day: Day
+  days: Day[]
+  onPickDay: (n: number) => void
   prev?: Day
   view: View
   groupFromDay: number
@@ -71,7 +73,7 @@ interface Props {
   onFocus: (id: string) => void
 }
 
-export function MapView({ day, prev, view, groupFromDay, focusId, onOpen, onFocus }: Props) {
+export function MapView({ day, days, onPickDay, prev, view, groupFromDay, focusId, onOpen, onFocus }: Props) {
   const box = useRef<HTMLDivElement>(null)
   const map = useRef<maplibregl.Map | null>(null)
   const markers = useRef<Map<string, HTMLElement>>(new Map())
@@ -193,7 +195,7 @@ export function MapView({ day, prev, view, groupFromDay, focusId, onOpen, onFocu
       const all = [...route.stops.map((s) => [s.lng, s.lat] as [number, number]), ...paths.flat()]
       if (all.length) {
         const b = all.reduce((acc, c) => acc.extend(c), new maplibregl.LngLatBounds(all[0], all[0]))
-        m.fitBounds(b, { padding: { top: 90, bottom: 270, left: 48, right: 48 }, maxZoom: 15, duration: 0 })
+        m.fitBounds(b, { padding: { top: 140, bottom: 270, left: 48, right: 48 }, maxZoom: 15, duration: 0 })
       }
     }
     if (m.isStyleLoaded()) draw()
@@ -250,6 +252,14 @@ export function MapView({ day, prev, view, groupFromDay, focusId, onOpen, onFocu
           <IconTarget />
         </button>
       </div>
+      <nav className="map-days" aria-label="날짜 선택">
+        {days.map((d) => (
+          <button key={d.day} className={d.day === day.day ? 'on' : ''} aria-pressed={d.day === day.day} onClick={() => onPickDay(d.day)}>
+            <b>{d.label ?? d.day}</b>
+            <small>{Number(d.date.slice(5, 7))}/{Number(d.date.slice(8))}</small>
+          </button>
+        ))}
+      </nav>
       <div className="map-cards">
         {stops.length === 0 && <div className="mcard empty-card">이날은 지도에 찍을 장소가 없어요</div>}
         {stops.map((s, i) => {

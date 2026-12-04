@@ -39,13 +39,14 @@ export function Checklist({ members, me, checks, shared, busy, open, onToggle }:
           const all = n === REQUIRED.length
           return (
             <span key={m.id} className={`chk-person ${all ? 'done' : ''} ${m.id === me ? 'me' : ''}`}>
-              {m.name} <b>{all ? '✓' : `${n}/${REQUIRED.length}`}</b>
+              <span>{m.name}</span>
+              <b>{all ? '✓' : `${n}/${REQUIRED.length}`}</b>
             </span>
           )
         })}
       </div>
 
-      {!me && <p className="muted small">위에서 나를 고르면 체크할 수 있어요.</p>}
+      {!me && <p className="muted small">맨 위에서 나를 고르면 체크할 수 있어요.</p>}
 
       {me && (
         <ul className="chk-list">

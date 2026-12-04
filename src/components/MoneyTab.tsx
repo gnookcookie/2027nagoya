@@ -93,22 +93,28 @@ export function MoneyTab({ members, flights, me, onPickMe, toast }: Props) {
         {isShared() ? (syncing ? '구글 시트와 맞추는 중…' : syncedAt ? `구글 시트 연결됨 · ${syncedAt.toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })} 기준` : '구글 시트 연결됨') : '구글 시트 연결 전 · 지금은 이 폰에만 저장돼요'}
         {isShared() && <button className="link-btn inline" onClick={refresh} disabled={syncing}>새로고침</button>}
       </p>
-      {me && (
-        <p className="muted small whoami">
-          나: <b>{name(me)}</b>
-          <button className="link-btn inline" onClick={() => onPickMe(null)}>다른 사람으로 바꾸기</button>
-        </p>
-      )}
 
-      {!me && (
-        <section className="card who-card">
-          <strong className="card-title">나는 누구인가요?</strong>
-          <p className="muted small">한 번만 고르면 이 폰에 기억돼요.</p>
-          <div className="chips-pick">
-            {members.map((m) => <button key={m.id} className="pick" onClick={() => onPickMe(m.id)}>{m.name}</button>)}
-          </div>
-        </section>
-      )}
+      <section className={`whobar ${me ? '' : 'need'}`}>
+        <span className="whobar-label">{me ? '나' : '나는 누구?'}</span>
+        <div className="whobar-picks" role="radiogroup" aria-label="나는 누구인가요">
+          {members.map((m) => (
+            <button
+              key={m.id}
+              role="radio"
+              aria-checked={m.id === me}
+              className={m.id === me ? 'on' : ''}
+              onClick={() => {
+                if (m.id === me) return
+                if (me && !window.confirm(`${m.name}(으)로 바꿀까요?`)) return
+                onPickMe(m.id)
+              }}
+            >
+              {m.name}
+            </button>
+          ))}
+        </div>
+      </section>
+      {!me && <p className="muted small">한 번만 고르면 이 폰에 기억돼요.</p>}
 
       <Checklist members={members} me={me} checks={checks} shared={checksShared} busy={syncing} open={beforeTrip} onToggle={onToggleCheck} />
 
