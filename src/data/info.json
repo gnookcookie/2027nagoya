@@ -3,60 +3,32 @@
     {
       "dates": "1/20",
       "nights": "1박",
-      "name": "고베 산노미야 숙소",
-      "area": "산노미야역 도보권",
+      "name": "도미 인 고베 모토마치",
+      "area": "모토마치 · 난킨마치 바로 옆",
       "fromDay": 1,
-      "note": "예약 전 · 후보",
-      "candidates": [
-        {
-          "name": "호텔 수이 고베 산노미야 바이 아베스트",
-          "ja": "HOTEL SUI 神戸三宮 by ABEST",
-          "note": "대욕장 · 무료 야식",
-          "pid": "ChIJ__8_3-OOAGARvS07sKQIRi0"
-        },
-        {
-          "name": "KOKO HOTEL 고베 산노미야",
-          "ja": "KOKO HOTEL 神戸三宮",
-          "pid": "ChIJLwDEjt6PAGARo_AG3B3G4UA"
-        }
-      ]
+      "note": "확정 · 체크인 15:00 · 천연온천 대욕장",
+      "ja": "天然温泉 浪漫湯 ドーミーイン神戸元町",
+      "pid": "ChIJZ1rEvqePAGARkce6ZBzbAWI"
     },
     {
       "dates": "1/21 ~ 1/22",
       "nights": "2박",
-      "name": "교토역 숙소",
-      "area": "교토역 인근",
+      "name": "호텔 엘시언트 교토 하치조구치",
+      "area": "교토역 하치조 동쪽 출구 도보 약 2분",
       "fromDay": 2,
-      "note": "예약 전 · 후보",
-      "candidates": [
-        {
-          "name": "호텔 엘시언트 교토",
-          "ja": "ホテルエルシエント京都",
-          "note": "대욕장",
-          "pid": "ChIJ2TkpW6wIAWARHE6lEPbg7Jw"
-        },
-        {
-          "name": "알몬트 호텔 교토",
-          "ja": "アルモントホテル京都",
-          "pid": "ChIJ2XKv2LIIAWARcN_URhWO2n8"
-        }
-      ]
+      "note": "확정 · 체크인 15:00 · 대욕장",
+      "ja": "ホテル エルシエント京都八条口",
+      "pid": "ChIJ2TkpW6wIAWARHE6lEPbg7Jw"
     },
     {
       "dates": "1/23",
       "nights": "1박",
-      "name": "나고야역 숙소",
-      "area": "나고야역 인근",
+      "name": "나인아워스 나고야역",
+      "area": "나고야역 도보 약 2분 · 캡슐 호텔",
       "fromDay": 4,
-      "note": "예약 전 · 나고야역 인근 다른 호텔도 후보",
-      "candidates": [
-        {
-          "name": "나인 아워스 나고야역",
-          "ja": "ナインアワーズ名古屋駅",
-          "note": "캡슐 호텔",
-          "pid": "ChIJ1Um9yOd2A2AR7kmEVuAFKfw"
-        }
-      ]
+      "note": "확정 · 체크인 15:00 · 체크아웃 11:00",
+      "ja": "ナインアワーズ名古屋駅",
+      "pid": "ChIJ1Um9yOd2A2AR7kmEVuAFKfw"
     },
     {
       "dates": "1/24",
