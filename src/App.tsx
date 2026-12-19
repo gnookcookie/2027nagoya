@@ -70,7 +70,7 @@ export default function App() {
     <div className="app">
       <main className={`main ${tab === 'map' ? 'full' : tab === 'money' ? 'money' : ''}`}>
         {tab === 'schedule' && (
-          <Schedule days={days} day={day} now={now} view={view} flights={flights} members={trip.members} me={me} onPickDay={setDayNo} onOpen={setSheet} />
+          <Schedule days={days} day={day} now={now} view={view} flights={flights} members={trip.members} me={me} onPickDay={setDayNo} onOpen={setSheet} groupFromDay={trip.groupFromDay} />
         )}
         {tab === 'map' && (
           <Suspense fallback={<div className="map-loading">지도 불러오는 중…</div>}>

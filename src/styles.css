@@ -389,3 +389,12 @@ a { color: inherit; text-decoration: none; }
 .map-days button b { font-size: 15px; font-weight: 900; line-height: 1.1; }
 .map-days button small { font-size: 10px; }
 .map-days button.on { background: var(--ink); color: #fff; }
+
+/* 하루의 시작·끝 숙소 */
+.stay-row { display: flex; align-items: center; gap: 10px; margin: 14px 0 0; padding: 10px 12px; border-radius: 14px; background: #F1F3F8; border: 1.5px dashed #C9CFDB; }
+.stay-row.end { margin: 10px 0 8px; }
+.stay-ico { font-size: 20px; }
+.stay-text { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.stay-text small { font-size: 11.5px; font-weight: 700; color: #6B7280; }
+.stay-text strong { font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.stay-go { flex: none; font-size: 12.5px; font-weight: 800; color: #fff; background: #111827; padding: 8px 10px; border-radius: 10px; text-decoration: none; }

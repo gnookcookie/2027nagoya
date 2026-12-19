@@ -5,6 +5,8 @@ import { KIND_COLOR } from '../lib/kind'
 import { daysUntil, endOf, fmt, statusOf, toMin, type Now } from '../lib/time'
 import { IconFlag } from './Icons'
 import { photoFor } from '../lib/photos'
+import { dayAnchors } from '../lib/route'
+import { directionsUrl } from '../lib/links'
 
 const PX_PER_HOUR = 60
 const MIN_BLOCK = 44
@@ -19,13 +21,15 @@ interface Props {
   me: string | null
   onPickDay: (d: number) => void
   onOpen: (e: TripEvent) => void
+  groupFromDay: number
 }
 
-export function Schedule({ days, day, now, view, flights, members, me, onPickDay, onOpen }: Props) {
+export function Schedule({ days, day, now, view, flights, members, me, onPickDay, onOpen, groupFromDay }: Props) {
   const st = statusOf(day, now)
   const dday = daysUntil(now, days[0].date)
   const loose = day.events.filter((e) => !e.start)
   const timed = day.events.filter((e) => e.start)
+  const anchor = dayAnchors(day, days.find((d) => d.day === day.day - 1), view, groupFromDay)
   const cover = photoFor(`day-${day.day}`) ?? photoFor(day.cover)
 
   return (
@@ -138,8 +142,26 @@ export function Schedule({ days, day, now, view, flights, members, me, onPickDay
               ))}
             </div>
           )}
+          {anchor.start && <StayRow kind="start" stay={anchor.start} />}
           <TimeBlocks events={timed} now={st.isToday ? now : undefined} currentId={st.current?.id} onOpen={onOpen} />
+          {anchor.end && <StayRow kind="end" stay={anchor.end} />}
         </>
+      )}
+    </div>
+  )
+}
+
+/** 하루의 시작·끝 숙소 줄 */
+function StayRow({ kind, stay }: { kind: 'start' | 'end'; stay: { name: string; lat: number; lng: number } }) {
+  return (
+    <div className={`stay-row ${kind}`}>
+      <span className="stay-ico" aria-hidden="true">🏨</span>
+      <div className="stay-text">
+        <small>{kind === 'start' ? '숙소에서 출발' : '숙소로 돌아와 마무리'}</small>
+        <strong>{stay.name}</strong>
+      </div>
+      {kind === 'end' && (
+        <a className="stay-go" href={directionsUrl(stay)} target="_blank" rel="noreferrer">숙소 길찾기</a>
       )}
     </div>
   )

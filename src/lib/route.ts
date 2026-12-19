@@ -112,3 +112,20 @@ export function osrmUrl(s: Segment) {
   const profile = s.mode === 'car' ? 'car' : 'foot'
   return `https://routing.openstreetmap.de/routed-${profile}/route/v1/${profile === 'car' ? 'driving' : 'foot'}/${s.from.lng},${s.from.lat};${s.to.lng},${s.to.lat}?overview=simplified&geometries=geojson`
 }
+
+/**
+ * 일정표의 처음과 끝에 붙일 숙소: 하루는 숙소에서 시작해 숙소에서 끝난다.
+ * 첫 일정이 이미 전날 숙소(체크아웃 등)이거나, 마지막 일정이 이미 그날 숙소(체크인 등)면 붙이지 않는다.
+ */
+export function dayAnchors(day: Day, prev: Day | undefined, view: View, groupFromDay: number) {
+  const events = day.events.filter((e) => e.start && (view === 'owner' ? e.who !== 'group' : e.who !== 'owner'))
+  const first = events[0]
+  const last = events[events.length - 1]
+  const at = (e: TripEvent | undefined, s: { lat: number; lng: number }) =>
+    e?.place?.lat != null && e.place.lng != null && km({ lat: e.place.lat, lng: e.place.lng }, s) < NEAR
+  const startStay = prev?.stay && !(view === 'group' && day.day === groupFromDay) ? prev.stay : undefined
+  return {
+    start: startStay && !at(first, startStay) ? startStay : undefined,
+    end: day.stay && !at(last, day.stay) ? day.stay : undefined,
+  }
+}
