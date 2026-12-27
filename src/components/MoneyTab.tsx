@@ -234,7 +234,7 @@ function AddExpense({ members, me, onClose, onSave }: { members: Member[]; me: s
           </div>
           <label className="field">
             <span>무엇에 썼나요</span>
-            <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="예) 야바톤 저녁, 주유, 고속버스" />
+            <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="예) 라무치 저녁, 기차표, 고속버스" />
           </label>
           <label className="field">
             <span>금액 (엔)</span>
