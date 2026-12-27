@@ -101,7 +101,7 @@ export interface Transport {
 export interface Info {
   hotels: Hotel[]
   transports: Transport[]
-  rentcar: { period: string; checklist: string[]; tips: string[] }
+  train: { period: string; checklist: string[]; tips: string[] }
   taxRefund: string[]
   links: { label: string; url: string; note?: string }[]
 }

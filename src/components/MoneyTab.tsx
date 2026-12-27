@@ -172,7 +172,7 @@ export function MoneyTab({ members, flights, me, onPickMe, toast }: Props) {
         )}
 
         <div className="expenses">
-          {ledger.expenses.length === 0 && <p className="muted small empty-line">아직 기록이 없어요. 렌터카처럼 미리 낸 돈도 적어 두면 같이 정산돼요.</p>}
+          {ledger.expenses.length === 0 && <p className="muted small empty-line">아직 기록이 없어요. 히다 기차표처럼 미리 낸 돈도 적어 두면 같이 정산돼요.</p>}
           {[...ledger.expenses].reverse().map((e) => (
             <article key={e.id} className="card exp">
               <div className="exp-main">

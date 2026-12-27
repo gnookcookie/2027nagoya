@@ -105,13 +105,13 @@ export function InfoTab({ info, flights, members, me, view, groupFromDay, day9, 
         ))}
       </Fold>
 
-      <Fold title="렌터카" sum={info.rentcar.period.split(' · ')[0]}>
+      <Fold title="특급 히다" sum={info.train.period}>
         <article className="card">
-          <strong className="card-title">{info.rentcar.period}</strong>
+          <strong className="card-title">{info.train.period}</strong>
           <ul className="check">
-            {info.rentcar.checklist.map((c) => <li key={c}>{c}</li>)}
+            {info.train.checklist.map((c) => <li key={c}>{c}</li>)}
           </ul>
-          {info.rentcar.tips.map((t) => <p key={t} className="muted small">· {t}</p>)}
+          {info.train.tips.map((t) => <p key={t} className="muted small">· {t}</p>)}
         </article>
       </Fold>
 
@@ -189,7 +189,7 @@ function Memo({ toast }: { toast: (m: string) => void }) {
           className="memo"
           value={text}
           onChange={(e) => setText(e.target.value)}
-          placeholder={'예) 렌터카 예약번호, 숙소 체크인 시간, 항공편\n신칸센 좌석 등'}
+          placeholder={'예) 히다 좌석 번호, 숙소 체크인 시간, 항공편\n신칸센 좌석 등'}
           rows={6}
         />
         <div className="btn-row">

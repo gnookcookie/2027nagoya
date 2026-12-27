@@ -37,7 +37,7 @@ export function km(a: { lat: number; lng: number }, b: { lat: number; lng: numbe
 const NEAR = 0.25 // km: 이보다 가까우면 같은 자리로 본다
 const WALK_MAX = 1.8 // km: 이동 정보가 없을 때 이보다 가까우면 걷기
 
-const modeOf = (by: string): Mode => (/렌터카|드라이브|자동차/.test(by) ? 'car' : /도보|걸어/.test(by) ? 'walk' : 'transit')
+const modeOf = (by: string): Mode => (/렌터카|드라이브|자동차|택시/.test(by) ? 'car' : /도보|걸어/.test(by) ? 'walk' : 'transit')
 /** '…출발'처럼 그 장소에서 떠나는 일정이면 이동 정보는 다음 구간 것 */
 const departs = (e: TripEvent) => /출발/.test(e.title) && !/→/.test(e.title)
 
