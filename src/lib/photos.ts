@@ -16,3 +16,20 @@ export function photoFor(id: string | undefined): Photo | undefined {
   const u = userMap.get(id)
   return u ? { src: u } : undefined
 }
+
+/** 통신이 끊겨도 보이도록 사진을 미리 받아 둔다. 이미 받은 사진은 저장된 것을 쓴다 */
+export function savePhotos() {
+  if (!import.meta.env.PROD || !('serviceWorker' in navigator)) return
+  navigator.serviceWorker.ready.then(() => {
+    setTimeout(async () => {
+      if (!navigator.serviceWorker.controller) return
+      for (const u of userMap.values()) {
+        try {
+          await fetch(u)
+        } catch {
+          return
+        }
+      }
+    }, 6000)
+  })
+}
