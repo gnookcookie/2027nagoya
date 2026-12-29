@@ -204,7 +204,7 @@ function TimeBlocks({ events, now, currentId, onOpen }: { events: TripEvent[]; n
         return (
           <button
             key={e.id}
-            className={`tb-block ${dashed ? 'dashed' : ''} ${h < 60 ? 'tight' : ''} ${e.id === currentId ? 'current' : ''}`}
+            className={`tb-block ${dashed ? 'dashed' : ''} ${h < (e.meetup && e.info?.pay?.cash ? 52 : 60) ? 'tight' : ''} ${e.id === currentId ? 'current' : ''}`}
             style={{ top, height: h, background: dashed ? 'transparent' : c.bg }}
             onClick={() => onOpen(e)}
           >
