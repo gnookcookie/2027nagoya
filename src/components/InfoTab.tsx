@@ -1,3 +1,4 @@
+import { Stores } from './Stores'
 import { useEffect, useState, type ReactNode } from 'react'
 import type { Day, Flight, Info, Member } from '../types'
 import { FlightList } from './FlightCard'
@@ -75,6 +76,7 @@ export function InfoTab({ info, flights, members, me, view, groupFromDay, hotelF
             ) : (
               <PlaceRow name={h.name} ja={h.ja} note={h.note} target={h} />
             )}
+            {h.stores && <Stores title="근처 편의점·마트" stores={h.stores} />}
           </article>
         ))}
         <p className="muted small">'복사'한 일본어 이름·주소는 택시 기사님께 보여 주거나 붙여 넣기용이에요.</p>

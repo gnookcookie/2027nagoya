@@ -8,7 +8,33 @@
       "fromDay": 1,
       "note": "확정 · 체크인 15:00 · 천연온천 대욕장",
       "ja": "天然温泉 浪漫湯 ドーミーイン神戸元町",
-      "pid": "ChIJZ1rEvqePAGARkce6ZBzbAWI"
+      "pid": "ChIJZ1rEvqePAGARkce6ZBzbAWI",
+      "stores": [
+        {
+          "type": "편의점",
+          "name": "패밀리마트",
+          "ja": "ファミリーマート 神戸栄町通",
+          "hours": "24시간",
+          "walk": "약 2분",
+          "pid": "ChIJ5RAjbf-OAGARKx6DOZ5HLUY"
+        },
+        {
+          "type": "편의점",
+          "name": "세븐일레븐",
+          "ja": "セブンイレブン 神戸栄町通3丁目",
+          "hours": "24시간",
+          "walk": "약 5분",
+          "pid": "ChIJR_iORgKPAGARJgU_l7aOGTI"
+        },
+        {
+          "type": "마트",
+          "name": "코프 야마테",
+          "ja": "コープ山手",
+          "hours": "9:00~22:00",
+          "walk": "약 13분",
+          "pid": "ChIJj6eDDh6PAGARmlfksdTiLDQ"
+        }
+      ]
     },
     {
       "dates": "1/21 ~ 1/22",
@@ -18,7 +44,33 @@
       "fromDay": 2,
       "note": "확정 · 체크인 15:00 · 대욕장",
       "ja": "ホテル エルシエント京都八条口",
-      "pid": "ChIJ2TkpW6wIAWARHE6lEPbg7Jw"
+      "pid": "ChIJ2TkpW6wIAWARHE6lEPbg7Jw",
+      "stores": [
+        {
+          "type": "편의점",
+          "name": "세븐일레븐",
+          "ja": "セブンイレブン 京都東九条",
+          "hours": "24시간",
+          "walk": "약 1분",
+          "pid": "ChIJlU398eIJAWAR1ygEpeCa5uM"
+        },
+        {
+          "type": "마트",
+          "name": "하베스 교토점",
+          "ja": "ハーベス京都店",
+          "hours": "7:00~21:00",
+          "walk": "약 6분",
+          "pid": "ChIJe1iLsK4IAWAR297a_zOVUrk"
+        },
+        {
+          "type": "마트",
+          "name": "고요 이온몰 교토점",
+          "ja": "KOHYO イオンモールKYOTO店",
+          "hours": "9:00~22:00",
+          "walk": "약 13분",
+          "pid": "ChIJX5gK1asIAWARuzHGSI5eFh4"
+        }
+      ]
     },
     {
       "dates": "1/23",
@@ -28,7 +80,33 @@
       "fromDay": 4,
       "note": "확정 · 체크인 15:00 · 체크아웃 11:00",
       "ja": "ナインアワーズ名古屋駅",
-      "pid": "ChIJ1Um9yOd2A2AR7kmEVuAFKfw"
+      "pid": "ChIJ1Um9yOd2A2AR7kmEVuAFKfw",
+      "stores": [
+        {
+          "type": "편의점",
+          "name": "세븐일레븐",
+          "ja": "セブンイレブン 名駅3丁目",
+          "hours": "24시간",
+          "walk": "약 4분",
+          "pid": "ChIJj0sfH8N2A2ARJcNOJ4NrijQ"
+        },
+        {
+          "type": "편의점",
+          "name": "패밀리마트",
+          "ja": "ファミリーマート 名駅3丁目",
+          "hours": "24시간",
+          "walk": "약 4분",
+          "pid": "ChIJScY2Ut12A2ARXo0914SqmlM"
+        },
+        {
+          "type": "마트",
+          "name": "세이조이시이 다이나고야빌딩점",
+          "ja": "成城石井 大名古屋ビルヂング店",
+          "hours": "8:00~22:00",
+          "walk": "약 5분",
+          "pid": "ChIJ8w8_bBB3A2AR0fCrhtrJNYE"
+        }
+      ]
     },
     {
       "dates": "1/24",
@@ -38,7 +116,33 @@
       "fromDay": 5,
       "note": "에어비앤비 · 예약 완료 · 체크인 15:00 · 체크아웃 10:00",
       "ja": "岐阜県下呂市湯之島499-5",
-      "pid": "ChIJ7ZvOb7vbAmARCa-IibyM4r4"
+      "pid": "ChIJ7ZvOb7vbAmARCa-IibyM4r4",
+      "stores": [
+        {
+          "type": "편의점",
+          "name": "로손 게로온센점",
+          "ja": "ローソン 下呂温泉",
+          "hours": "24시간",
+          "walk": "약 7분",
+          "pid": "ChIJcb0qybnbAmARwI2YMyUP6zc"
+        },
+        {
+          "type": "편의점",
+          "name": "패밀리마트 게로시청 앞",
+          "ja": "ファミリーマート 下呂市役所前",
+          "hours": "24시간",
+          "walk": "약 13분",
+          "pid": "ChIJMRlRMFDbAmARP9MEkJyWTAM"
+        },
+        {
+          "type": "마트",
+          "name": "게로 교카이 (GG셰프)",
+          "ja": "下呂魚介 GGシェフ",
+          "hours": "10:00~19:00 · 수요일 휴무",
+          "walk": "약 13분",
+          "pid": "ChIJt3zcccjbAmARKWNVRcDQXO4"
+        }
+      ]
     },
     {
       "dates": "1/25 ~ 1/27",
@@ -48,7 +152,33 @@
       "fromDay": 6,
       "note": "에어비앤비 · 예약 완료 · 체크인 16:00 · 체크아웃 10:00",
       "ja": "愛知県名古屋市中区栄5丁目12-30",
-      "pid": "ChIJRWSEE89wA2ARfwVmqYQiY80"
+      "pid": "ChIJRWSEE89wA2ARfwVmqYQiY80",
+      "stores": [
+        {
+          "type": "편의점",
+          "name": "패밀리마트 사카에 5초메",
+          "ja": "ファミリーマート 栄五丁目",
+          "hours": "24시간",
+          "walk": "약 2분",
+          "pid": "ChIJUxMzj8dwA2ARbYtuj04CYyE"
+        },
+        {
+          "type": "편의점",
+          "name": "세븐일레븐",
+          "ja": "セブンイレブン 名古屋栄5丁目",
+          "hours": "24시간",
+          "walk": "약 2분",
+          "pid": "ChIJNZeMa8ZwA2AR2WAunvcPVLI"
+        },
+        {
+          "type": "마트",
+          "name": "맥스밸류 익스프레스 사카에 5초메",
+          "ja": "マックスバリュエクスプレス栄五丁目店",
+          "hours": "7:00~23:00",
+          "walk": "약 4분",
+          "pid": "ChIJJ3xPAgBxA2ARvRNqbGdFE0I"
+        }
+      ]
     }
   ],
   "transports": [

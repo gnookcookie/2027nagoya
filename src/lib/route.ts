@@ -72,11 +72,12 @@ export function buildRoute(day: Day, prev: Day | undefined, view: View, groupFro
     }
     const last = stops[stops.length - 1]
     const here = { lat: p.lat, lng: p.lng }
-    if (last && km(last, here) < NEAR && last.kind !== 'start') {
+    const near = stops.length <= 2 && (last?.kind === 'start' ? e.kind === '식사' : last?.event?.kind === '식사' && e.kind === '숙소') ? 0.05 : NEAR // 숙소 앞 아침 식사는 따로 그린다
+    if (last && km(last, here) < near && last.kind !== 'start') {
       if (e.move?.by) pending = e.move // 같은 자리에서 타는 셔틀·버스 등은 다음 구간 수단
       continue
     }
-    if (last?.kind === 'start' && km(last, here) < NEAR) stops.pop() // 숙소에서 바로 시작
+    if (last?.kind === 'start' && km(last, here) < near) stops.pop() // 숙소에서 바로 시작
     const arriving = e.move?.by && !departs(e) ? e.move : pending
     pending = undefined
     link({ key: e.id, kind: 'stop', title: e.title, lat: p.lat, lng: p.lng, event: e }, arriving)

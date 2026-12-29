@@ -1,4 +1,4 @@
-import type { Day, Flight, Member, TripEvent } from '../types'
+import type { Day, Flight, Hotel, Member, TripEvent } from '../types'
 import { FlightCard } from './FlightCard'
 import { groupFlights } from '../lib/flights'
 import { KIND_COLOR } from '../lib/kind'
@@ -7,6 +7,7 @@ import { IconFlag } from './Icons'
 import { photoFor } from '../lib/photos'
 import { dayAnchors } from '../lib/route'
 import { directionsUrl } from '../lib/links'
+import { Stores } from './Stores'
 
 const PX_PER_HOUR = 60
 const MIN_BLOCK = 44
@@ -22,14 +23,16 @@ interface Props {
   onPickDay: (d: number) => void
   onOpen: (e: TripEvent) => void
   groupFromDay: number
+  hotels: Hotel[]
 }
 
-export function Schedule({ days, day, now, view, flights, members, me, onPickDay, onOpen, groupFromDay }: Props) {
+export function Schedule({ days, day, now, view, flights, members, me, onPickDay, onOpen, groupFromDay, hotels }: Props) {
   const st = statusOf(day, now)
   const dday = daysUntil(now, days[0].date)
   const loose = day.events.filter((e) => !e.start)
   const timed = day.events.filter((e) => e.start)
   const anchor = dayAnchors(day, days.find((d) => d.day === day.day - 1), view, groupFromDay)
+  const stores = day.stay && hotels.find((h) => h.name === day.stay!.name)?.stores
   const cover = photoFor(`day-${day.day}`) ?? photoFor(day.cover)
 
   return (
@@ -145,6 +148,7 @@ export function Schedule({ days, day, now, view, flights, members, me, onPickDay
           {anchor.start && <StayRow kind="start" stay={anchor.start} />}
           <TimeBlocks events={timed} now={st.isToday ? now : undefined} currentId={st.current?.id} onOpen={onOpen} />
           {anchor.end && <StayRow kind="end" stay={anchor.end} />}
+          {stores && <Stores title={`${day.stay!.name} 근처`} stores={stores} />}
         </>
       )}
     </div>

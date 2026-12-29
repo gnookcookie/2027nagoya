@@ -85,7 +85,18 @@ export interface Trip {
   days: Day[]
 }
 
+/** 숙소 근처 편의점·마트 */
+export interface Store {
+  type: '편의점' | '마트'
+  name: string
+  ja?: string
+  hours: string
+  walk: string
+  pid?: string
+}
+
 export interface Hotel {
+  stores?: Store[]
   dates: string
   nights: string
   name: string
