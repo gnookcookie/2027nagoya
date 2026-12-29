@@ -86,7 +86,8 @@ export function buildRoute(day: Day, prev: Day | undefined, view: View, groupFro
 
   // 도착점: 그날 숙소
   const last = stops[stops.length - 1]
-  if (day.stay && last && km(last, day.stay) >= NEAR) {
+  // 숙소에서 끝난 날만 빼고, 가까워도 숙소까지 그린다
+  if (day.stay && last && km(last, day.stay) >= (last.event?.kind === '숙소' ? NEAR : 0.05)) {
     link({ key: 'end', kind: 'end', title: day.stay.name, lat: day.stay.lat, lng: day.stay.lng }, pending)
   }
   return { stops, segments }
@@ -122,7 +123,7 @@ export function dayAnchors(day: Day, prev: Day | undefined, view: View, groupFro
   const first = events[0]
   const last = events[events.length - 1]
   const at = (e: TripEvent | undefined, s: { lat: number; lng: number }) =>
-    e?.place?.lat != null && e.place.lng != null && km({ lat: e.place.lat, lng: e.place.lng }, s) < NEAR
+    e?.kind === '숙소' && e.place?.lat != null && e.place.lng != null && km({ lat: e.place.lat, lng: e.place.lng }, s) < NEAR
   const startStay = prev?.stay && !(view === 'group' && day.day === groupFromDay) ? prev.stay : undefined
   return {
     start: startStay && !at(first, startStay) ? startStay : undefined,

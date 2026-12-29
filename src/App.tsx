@@ -4,7 +4,7 @@ import infoData from './data/info.json'
 import flightData from './data/flights.json'
 import type { Flight, Info, Trip, TripEvent } from './types'
 import { getNow } from './lib/time'
-import { viewOf, visibleDays } from './lib/view'
+import { firstDay, viewOf, visibleDays } from './lib/view'
 import { Schedule } from './components/Schedule'
 import { PlaceSheet } from './components/PlaceSheet'
 import { TabBar, type Tab } from './components/TabBar'
@@ -31,7 +31,8 @@ export default function App() {
     }
   })
   const view = viewOf(me)
-  const days = useMemo(() => visibleDays(trip, view), [view])
+  const days = useMemo(() => visibleDays(trip, me), [me])
+  const fromDay = firstDay(trip, me)
   // 일행 화면에서는 합류 이후 날짜의 항공편만
   const flights = useMemo(() => (view === 'group' ? allFlights.filter((f) => days.some((d) => d.date === f.date)) : allFlights), [view, days])
 
@@ -70,16 +71,16 @@ export default function App() {
     <div className="app">
       <main className={`main ${tab === 'map' ? 'full' : tab === 'money' ? 'money' : ''}`}>
         {tab === 'schedule' && (
-          <Schedule days={days} day={day} now={now} view={view} flights={flights} members={trip.members} me={me} onPickDay={setDayNo} onOpen={setSheet} groupFromDay={trip.groupFromDay} />
+          <Schedule days={days} day={day} now={now} view={view} flights={flights} members={trip.members} me={me} onPickDay={setDayNo} onOpen={setSheet} groupFromDay={fromDay} />
         )}
         {tab === 'map' && (
           <Suspense fallback={<div className="map-loading">지도 불러오는 중…</div>}>
-            <MapView day={day} days={days} onPickDay={setDayNo} prev={trip.days.find((d) => d.day === day.day - 1)} view={view} groupFromDay={trip.groupFromDay} focusId={focusId} onOpen={setSheet} onFocus={onFocus} />
+            <MapView day={day} days={days} onPickDay={setDayNo} prev={trip.days.find((d) => d.day === day.day - 1)} view={view} groupFromDay={fromDay} focusId={focusId} onOpen={setSheet} onFocus={onFocus} />
           </Suspense>
         )}
         {tab === 'money' && <MoneyTab members={trip.members} flights={allFlights} me={me} onPickMe={pickMe} toast={toast} />}
         {tab === 'info' && (
-          <InfoTab info={info} flights={flights} members={trip.members} me={me} view={view} groupFromDay={trip.groupFromDay} day9={trip.days.find((d) => d.day === 9)} toast={toast} />
+          <InfoTab info={info} flights={flights} members={trip.members} me={me} view={view} groupFromDay={trip.groupFromDay} hotelFromDay={fromDay} day9={trip.days.find((d) => d.day === 9)} toast={toast} />
         )}
       </main>
       <TabBar tab={tab} onChange={setTab} />

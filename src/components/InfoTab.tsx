@@ -13,6 +13,7 @@ interface Props {
   me: string | null
   view: 'owner' | 'group'
   groupFromDay: number
+  hotelFromDay: number
   day9?: Day
   toast: (msg: string) => void
 }
@@ -20,9 +21,9 @@ interface Props {
 const MEMO_KEY = 'trip.memo'
 const isAddr = (s: string) => /^[^\s]{2,3}[都道府県]/.test(s)
 
-export function InfoTab({ info, flights, members, me, view, groupFromDay, day9, toast }: Props) {
+export function InfoTab({ info, flights, members, me, view, groupFromDay, hotelFromDay, day9, toast }: Props) {
   const fromDay = view === 'group' ? groupFromDay : 1
-  const hotels = info.hotels.filter((h) => h.fromDay >= fromDay)
+  const hotels = info.hotels.filter((h) => h.fromDay >= (view === 'group' ? hotelFromDay : 1))
   const transports = info.transports.filter((t) => t.day >= fromDay && !(view === 'group' && t.title.includes('(본인)')))
   const airport = view === 'owner' ? day9?.events.filter((e) => e.who === 'owner' && e.start) : undefined
 

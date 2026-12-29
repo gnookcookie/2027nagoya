@@ -39,6 +39,10 @@ export interface TripEvent {
   meetup?: boolean
   /** 'owner'면 본인 화면에만, 'group'이면 일행 일정(본인 화면에선 '일행' 표시) */
   who?: 'owner' | 'group'
+  /** 합류일 전에 이 일정부터 함께하는 사람 (먼저 오는 사람 화면에만 추가로 보인다) */
+  early?: string[]
+  /** 이 사람 화면에는 보이지 않는다 (이미 다른 날 온 사람의 입국 등) */
+  skip?: string[]
   place?: Place
   options?: Option[]
   move?: { by: string; duration?: string }
@@ -59,6 +63,8 @@ export interface Day {
   segment: Segment
   title: string
   base: string
+  /** 먼저 오는 사람 화면에서 쓸 제목·대표 사진 */
+  early?: { title: string; cover?: string }
   /** 날짜 대표 사진으로 쓸 일정 ID */
   cover?: string
   /** 그날 밤 묵는 곳: 지도 동선의 도착점, 다음 날의 출발점 */

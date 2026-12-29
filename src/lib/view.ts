@@ -5,11 +5,24 @@ export function viewOf(me: string | null): 'owner' | 'group' {
   return me === 'me' ? 'owner' : 'group'
 }
 
-export function visibleDays(trip: Trip, view: 'owner' | 'group'): Day[] {
-  const days = view === 'group' ? trip.days.filter((d) => d.day >= trip.groupFromDay) : trip.days
+/** 이 사람 화면이 시작되는 일차: 먼저 오는 사람은 함께하는 첫 일정이 있는 날부터 */
+export function firstDay(trip: Trip, me: string | null): number {
+  const early = me ? trip.days.find((d) => d.events.some((e) => e.early?.includes(me))) : undefined
+  return early?.day ?? trip.groupFromDay
+}
+
+export function visibleDays(trip: Trip, me: string | null): Day[] {
+  const view = viewOf(me)
+  const from = firstDay(trip, me)
+  const days = view === 'group' ? trip.days.filter((d) => d.day >= from) : trip.days
   return days.map((d) => ({
     ...d,
-    label: view === 'group' ? d.day - trip.groupFromDay + 1 : d.day,
-    events: d.events.filter((e: TripEvent) => (view === 'group' ? e.who !== 'owner' : true)),
+    ...(view === 'group' && d.day < trip.groupFromDay ? d.early : {}),
+    label: view === 'group' ? d.day - from + 1 : d.day,
+    events: d.events.filter((e: TripEvent) => {
+      if (view === 'owner') return true
+      if (d.day < trip.groupFromDay) return !!e.early?.includes(me!)
+      return e.who !== 'owner' && !(me && e.skip?.includes(me))
+    }),
   }))
 }
