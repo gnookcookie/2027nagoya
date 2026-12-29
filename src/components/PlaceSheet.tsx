@@ -86,6 +86,14 @@ export function PlaceSheet({ event, onClose, onShowOnMap }: Props) {
               <div className="chips">{e.info.highlights.map((h) => <span key={h} className="chip">{h}</span>)}</div>
             </div>
           )}
+          {e.info?.pay && (
+            <div className="row">
+              <span className="row-label" style={e.info.pay.cash ? { background: '#FFE2C7', color: '#9A3412' } : { background: '#E3EDFF', color: '#1E40AF' }}>
+                {e.info.pay.cash ? '현금' : '결제'}
+              </span>
+              <p>{e.info.pay.text}</p>
+            </div>
+          )}
           {e.options && (
             <div className="opt-list">
               <span className="row-label" style={{ background: '#EEF1F7', color: '#374151', alignSelf: 'flex-start' }}>
@@ -97,6 +105,7 @@ export function PlaceSheet({ event, onClose, onShowOnMap }: Props) {
                   <div className="opt-text">
                     <strong>{o.name}</strong>
                     {o.note && <span>{o.note}</span>}
+                    {o.pay && <span className={o.pay.cash ? 'pay cash' : 'pay'}>결제: {o.pay.text}</span>}
                   </div>
                   {o.ja && o.near && (
                     <div className="opt-links">

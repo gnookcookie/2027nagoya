@@ -17,6 +17,12 @@ export interface Place {
   near?: boolean
 }
 
+/** 결제 수단. cash가 켜져 있으면 현금만 받는 곳 */
+export interface Pay {
+  cash?: boolean
+  text: string
+}
+
 /** 후보 가게·장소 */
 export interface Option {
   name: string
@@ -24,6 +30,7 @@ export interface Option {
   note?: string
   pid?: string
   near?: boolean
+  pay?: Pay
 }
 
 export interface TripEvent {
@@ -51,6 +58,7 @@ export interface TripEvent {
     highlights?: string[]
     tips?: string[]
     hours?: string
+    pay?: Pay
   }
 }
 

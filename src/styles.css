@@ -397,6 +397,9 @@ a { color: inherit; text-decoration: none; }
 .stay-text { display: flex; flex-direction: column; min-width: 0; flex: 1; }
 .stay-text small { font-size: 11.5px; font-weight: 700; color: #6B7280; }
 .stay-text strong { font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cash-tag { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 6px; background: #9A3412; color: #fff; font-size: 11px; font-weight: 800; }
+.opt-text .pay { color: #1E40AF; }
+.opt-text .pay.cash { color: #9A3412; font-weight: 700; }
 .stores { margin: 8px 0; padding: 10px 12px 4px; border-radius: 14px; background: #F1F3F8; }
 .stores small { font-size: 11.5px; font-weight: 700; color: #6B7280; }
 .stores a { display: flex; align-items: center; gap: 10px; min-height: 44px; color: inherit; text-decoration: none; }

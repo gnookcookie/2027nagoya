@@ -214,6 +214,7 @@ function TimeBlocks({ events, now, currentId, onOpen }: { events: TripEvent[]; n
               {e.meetup && (
                 <span className="meet"><IconFlag size={12} /> 집합</span>
               )}
+              {e.info?.pay?.cash && <span className="cash-tag">현금만</span>}
             </span>
             <strong className="tb-title">{e.title}</strong>
             {roomy && e.info?.highlights && (
