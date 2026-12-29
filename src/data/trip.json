@@ -826,7 +826,7 @@
           "id": "d4-10",
           "start": "20:45",
           "end": "22:15",
-          "title": "사카나노하치베 저녁 · 지현 합류",
+          "title": "나고야역 저녁 · 지현 합류",
           "kind": "식사",
           "mode": "함께",
           "meetup": true,
@@ -834,38 +834,55 @@
             "b"
           ],
           "place": {
-            "name": "사카나노하치베 메이에키 4초메",
-            "ja": "サカナのハチベエ 名駅4丁目店",
-            "lat": 35.169452,
-            "lng": 136.889029,
-            "pid": "ChIJle66RMl3A2ARuH81WTrPhtI"
+            "name": "나고야역",
+            "ja": "名古屋駅",
+            "lat": 35.1709,
+            "lng": 136.8816,
+            "pid": "ChIJiYvXlOd2A2ARYxYm-Esg94E"
           },
           "options": [
             {
+              "name": "미센 야나기바시",
+              "ja": "味仙 名駅柳橋店",
+              "note": "매운 타이완 라멘·중화요리 · 23:15까지 · 예약 안 됨",
+              "pid": "ChIJcRUfTtl2A2ARFPAQGGDVmVk"
+            },
+            {
+              "name": "사카나노하치베 4초메",
+              "ja": "サカナのハチベエ 名駅4丁目店",
+              "note": "회·숯불 고등어·오뎅 · 마지막 주문 23:00",
+              "pid": "ChIJle66RMl3A2ARuH81WTrPhtI"
+            },
+            {
               "name": "이부시긴 니시구치",
               "ja": "炉端焼き燻銀 名駅西口店",
-              "note": "화로구이 해산물 · 전 좌석 금연",
+              "note": "화로구이 해산물 · 23:30까지",
               "pid": "ChIJeVxQ6wR3A2ARWqGsnZXEVg4"
             },
             {
-              "name": "미센 야나기바시",
-              "ja": "味仙 名駅柳橋店",
-              "note": "매운 타이완 라멘 · 전 좌석 금연 · 예약 안 됨",
-              "pid": "ChIJcRUfTtl2A2ARFPAQGGDVmVk"
+              "name": "오이초 메이에키점",
+              "ja": "大銀杏 名駅店",
+              "note": "닭꼬치·양꼬치 · 마지막 주문 23:30",
+              "pid": "ChIJCdOWHCB3A2ARC-2coySyIVQ"
+            },
+            {
+              "name": "와고코로 카부토야",
+              "ja": "和志 かぶと屋",
+              "note": "된장 오뎅·꼬치·회 이자카야 · 새벽 5:00까지",
+              "pid": "ChIJX3xh1tx2A2ARBj-nT6d5a0A"
+            },
+            {
+              "name": "하나비 윈크아이치점",
+              "ja": "台湾まぜそば はなび 名駅ウィンクあいち店",
+              "note": "타이완 마제소바(비빔면) · 22:30까지",
+              "pid": "ChIJ3wYuSd53A2AROH3d0QYb8tE"
             }
           ],
           "info": {
-            "summary": "신선한 회와 숯불 고등어, 오뎅을 먹는 해산물 이자카야. 전 좌석 금연",
-            "highlights": [
-              "회 모둠",
-              "숯불 고등어",
-              "오뎅"
-            ],
-            "hours": "토요일 16:00~23:30 · 마지막 주문 23:00",
+            "summary": "나고야역에서 만나 후보 중에 골라 가기. 여섯 곳 모두 전 좌석 금연",
             "tips": [
-              "토요일 저녁이라 예약 추천",
-              "18:55 비행기라 20:45는 어림잡은 시간",
-              "저녁 먹고 나인아워스까지 걸어서 약 10분"
+              "18:55 비행기라 20:45는 어림잡은 시간 · 늦으면 하나비는 빠듯",
+              "토요일 저녁이라 이자카야는 예약 추천"
             ]
           }
         }
@@ -1440,8 +1457,8 @@
               "pid": "ChIJK_bJes5wA2ARMDvtPkl6naY"
             },
             {
-              "name": "코메다 커피 사카에점",
-              "ja": "コメダ珈琲店 栄",
+              "name": "코메다 커피 BINO 사카에점",
+              "ja": "コメダ珈琲店 BINO栄店",
               "pid": "ChIJu8qti8BxA2ARfEJOzw9ku4E"
             },
             {
@@ -1586,7 +1603,7 @@
           "info": {
             "summary": "숙소 근처에서 한잔하거나 포장해서 방에서 휴식",
             "tips": [
-              "가게에 가면 전 좌석 금연(全席禁煙)인지 확인"
+              "야마짱·후라이보는 전 좌석 금연 · 다른 가게는 전 좌석 금연(全席禁煙)인지 확인"
             ]
           }
         }
@@ -1619,8 +1636,8 @@
               "pid": "ChIJK_bJes5wA2ARMDvtPkl6naY"
             },
             {
-              "name": "코메다 커피 사카에점",
-              "ja": "コメダ珈琲店 栄",
+              "name": "코메다 커피 BINO 사카에점",
+              "ja": "コメダ珈琲店 BINO栄店",
               "pid": "ChIJu8qti8BxA2ARfEJOzw9ku4E"
             }
           ]
@@ -1724,9 +1741,10 @@
               "pid": "ChIJo_LRKtJwA2ARzVQBOurknXQ"
             },
             {
-              "name": "마루야 본점",
-              "ja": "まるや本店",
-              "pid": "ChIJDcxFked2A2ARKoF3INiy4CY"
+              "name": "마루야 혼텐 JR나고야역점",
+              "ja": "まるや本店 JR名古屋駅店",
+              "pid": "ChIJDcxFked2A2ARKoF3INiy4CY",
+              "note": "나고야역 안이라 사카에에서 이동 필요"
             }
           ],
           "info": {
@@ -1802,17 +1820,29 @@
           "meetup": true,
           "options": [
             {
-              "name": "사카에·야바초 야키니쿠",
-              "near": true
+              "name": "오이초 사카에점",
+              "ja": "大銀杏 栄店",
+              "note": "닭꼬치 · 야바초역 근처 · 마지막 주문 22:00",
+              "pid": "ChIJ8cmbp89wA2ARSYcR0uPhxYY"
             },
             {
-              "name": "이자카야",
-              "near": true
+              "name": "야키니쿠 마루아키 주니치빌딩점",
+              "ja": "焼肉 丸明 中日ビル店",
+              "note": "히다규 야키니쿠 · 개인실 · 1인 1만 엔 이상 · 마지막 주문 21:30",
+              "pid": "ChIJjcSuTwBxA2ARrIOUuZX-IBs"
+            },
+            {
+              "name": "야키니쿠 얀산도 파르코점",
+              "ja": "焼肉陽山道 名古屋パルコ店",
+              "note": "가성비 야키니쿠 · 마지막 주문 20:30이라 19:30 전에 도착",
+              "pid": "ChIJ-3lD_SxxA2ARs9sTlsq6EMg"
             }
           ],
           "info": {
+            "summary": "후보 세 곳 모두 전 좌석 금연",
             "tips": [
-              "가게 고를 때 전 좌석 금연(全席禁煙)인지 확인"
+              "5명이라 미리 예약하기",
+              "다른 가게로 바꾸면 전 좌석 금연(全席禁煙)인지 확인"
             ]
           }
         },
