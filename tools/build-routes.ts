@@ -5,6 +5,7 @@
  */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { buildRoute, osrmUrl, type Segment } from '../src/lib/route'
+import { firstDay, visibleDays } from '../src/lib/view'
 import type { Trip } from '../src/types'
 
 const trip = JSON.parse(readFileSync('src/data/trip.json', 'utf8')) as Trip
@@ -12,14 +13,16 @@ const OUT = 'src/data/routes.json'
 const old: Record<string, [number, number][]> = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : {}
 
 const segs = new Map<string, Segment>()
-for (const view of ['owner', 'group'] as const) {
-  trip.days.forEach((day, i) => {
-    if (view === 'group' && day.day < trip.groupFromDay) return
-    const vis = { ...day, events: day.events.filter((e) => (view === 'group' ? e.who !== 'owner' : true)) }
-    for (const s of buildRoute(vis, trip.days[i - 1], view, trip.groupFromDay).segments) {
+for (const m of trip.members) {
+  const view = m.id === 'me' ? 'owner' : 'group'
+  const from = view === 'owner' ? 1 : firstDay(trip, m.id)
+  const days = visibleDays(trip, m.id)
+  for (const day of days) {
+    const prev = trip.days.find((d) => d.day === day.day - 1)
+    for (const s of buildRoute(day, prev, view, from).segments) {
       if (s.mode !== 'transit') segs.set(s.key, s)
     }
-  })
+  }
 }
 
 const out: Record<string, [number, number][]> = {}
