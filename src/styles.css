@@ -220,7 +220,7 @@ a { color: inherit; text-decoration: none; }
 .chips-pick { display: flex; flex-wrap: wrap; gap: 6px; }
 .pick { min-height: 40px; border: 1.5px solid var(--line); background: #fff; border-radius: 12px; padding: 0 14px; font-size: 14px; font-weight: 700; }
 .pick.on { background: var(--ink); border-color: var(--ink); color: #fff; }
-.arrivals { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.arrivals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 .arr { background: #fff; border-radius: 16px; padding: 10px 4px; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
 .arr strong { font-size: 12px; }
 .arr .small { font-size: 10px; color: var(--muted); }
@@ -374,11 +374,11 @@ a { color: inherit; text-decoration: none; }
 .whobar { display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 16px; padding: 8px 8px 8px 14px; margin-top: 10px; }
 .whobar.need { outline: 2px solid var(--accent); }
 .whobar-label { font-size: 13px; font-weight: 800; color: #6B7280; flex: 0 0 auto; }
-.whobar-picks { flex: 1; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+.whobar-picks { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
 .whobar-picks button { height: 36px; border: 0; border-radius: 10px; background: #F1F3F8; font-size: 13px; font-weight: 800; color: #4B5563; padding: 0; }
 .whobar-picks button.on { background: var(--ink); color: #fff; }
-/* 체크리스트 진행: 다섯 명 한 줄 */
-.chk-people { display: grid !important; grid-template-columns: repeat(5, 1fr); gap: 4px !important; }
+/* 체크리스트 진행: 여섯 명 한 줄 */
+.chk-people { display: grid !important; grid-template-columns: repeat(6, 1fr); gap: 4px !important; }
 .chk-person { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 6px 0 !important; border-radius: 12px !important; font-size: 12.5px !important; }
 .chk-person b { margin-left: 0 !important; font-size: 12px; }
 
