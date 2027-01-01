@@ -6,9 +6,9 @@ import type { Day, TripEvent } from '../types'
 import { KIND_COLOR } from '../lib/kind'
 import { IconNav, IconTarget } from './Icons'
 import { photoFor } from '../lib/photos'
-import { buildRoute, curve, km, osrmUrl, type Mode, type Segment, type View } from '../lib/route'
+import { buildRoute, osrmUrl, type Mode, type View } from '../lib/route'
+import { legText, MODE_ICON, pathOf, ROUTES } from '../lib/leg'
 import { legUrl } from '../lib/links'
-import ROUTES_JSON from '../data/routes.json'
 
 maplibregl.setWorkerUrl(workerUrl)
 
@@ -31,11 +31,9 @@ const STYLE: maplibregl.StyleSpecification = {
 }
 
 const MODE_COLOR: Record<Mode, string> = { walk: '#2F5BEA', car: '#E8791A', transit: '#8B5CF6' }
-const MODE_ICON: Record<Mode, string> = { walk: '🚶', car: '🚗', transit: '🚃' }
 const MODE_GMAP: Record<Mode, 'walking' | 'driving' | 'transit'> = { walk: 'walking', car: 'driving', transit: 'transit' }
 
-// 미리 계산한 길(routes.json) + 이 폰에서 새로 받은 길
-const ROUTES = ROUTES_JSON as unknown as Record<string, [number, number][]>
+// 이 폰에서 새로 받은 길
 const CACHE_KEY = 'trip.routes'
 function readCache(): Record<string, [number, number][]> {
   try {
@@ -44,23 +42,6 @@ function readCache(): Record<string, [number, number][]> {
     return {}
   }
 }
-function pathOf(s: Segment, cache: Record<string, [number, number][]>): [number, number][] {
-  if (s.mode === 'transit') return curve(s.from, s.to)
-  return ROUTES[s.key] ?? cache[s.key] ?? curve(s.from, s.to)
-}
-function lengthKm(path: [number, number][]) {
-  let d = 0
-  for (let i = 1; i < path.length; i++) d += km({ lng: path[i - 1][0], lat: path[i - 1][1] }, { lng: path[i][0], lat: path[i][1] })
-  return d
-}
-/** 구간 설명: 이름표가 있으면 그대로, 걷기는 거리·시간 */
-function legText(s: Segment, path: [number, number][]) {
-  if (s.label) return s.label
-  const d = lengthKm(path)
-  if (s.mode === 'walk') return `걷기 · ${d < 1 ? `${Math.round(d * 1000 / 10) * 10}m` : `${d.toFixed(1)}km`} · 약 ${Math.max(1, Math.round((d / 4.5) * 60))}분`
-  return s.mode === 'car' ? '차로 이동' : '대중교통으로 이동'
-}
-
 interface Props {
   day: Day
   days: Day[]

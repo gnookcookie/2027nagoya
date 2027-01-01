@@ -82,6 +82,10 @@ a { color: inherit; text-decoration: none; }
 .tb-title { font-size: 15px; font-weight: 800; line-height: 1.3; }
 .tb-block.tight .tb-title { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tb-sub { font-size: 12px; color: #374151; }
+.tb-move { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; flex-shrink: 0; }
+.leg-row { position: absolute; left: 10px; right: 0; height: 26px; display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: #4B5563; background: var(--bg); z-index: 1; }
+.leg-row.flow { position: static; margin: 8px 0 0 46px; }
+.leg-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .meet { display: inline-flex; align-items: center; gap: 2px; background: var(--ink); color: #fff; border-radius: 6px; padding: 1px 6px; font-size: 11px; }
 .tb-now { position: absolute; left: -5px; right: 0; height: 2px; background: var(--red); pointer-events: none; z-index: 0; }
 .tb-block { z-index: 1; }

@@ -6,11 +6,13 @@ import { daysUntil, endOf, fmt, statusOf, toMin, type Now } from '../lib/time'
 import { IconFlag } from './Icons'
 import { photoFor } from '../lib/photos'
 import { dayAnchors } from '../lib/route'
+import { dayLegs, moveText, type Leg } from '../lib/leg'
 import { directionsUrl } from '../lib/links'
 import { Stores } from './Stores'
 
 const PX_PER_HOUR = 60
 const MIN_BLOCK = 44
+const LEG_H = 26
 
 interface Props {
   days: Day[]
@@ -32,6 +34,7 @@ export function Schedule({ days, day, now, view, flights, members, me, onPickDay
   const loose = day.events.filter((e) => !e.start)
   const timed = day.events.filter((e) => e.start)
   const anchor = dayAnchors(day, days.find((d) => d.day === day.day - 1), view, groupFromDay)
+  const legs = dayLegs(day, days.find((d) => d.day === day.day - 1), view, groupFromDay)
   const stores = day.stay && hotels.find((h) => h.name === day.stay!.name)?.stores
   const cover = photoFor(`day-${day.day}`) ?? photoFor(day.cover)
 
@@ -146,11 +149,22 @@ export function Schedule({ days, day, now, view, flights, members, me, onPickDay
             </div>
           )}
           {anchor.start && <StayRow kind="start" stay={anchor.start} />}
-          <TimeBlocks events={timed} now={st.isToday ? now : undefined} currentId={st.current?.id} onOpen={onOpen} />
+          <TimeBlocks events={timed} now={st.isToday ? now : undefined} currentId={st.current?.id} legs={legs} onOpen={onOpen} />
+          {anchor.end && legs.get('end') && <LegRow leg={legs.get('end')!} />}
           {anchor.end && <StayRow kind="end" stay={anchor.end} />}
           {stores && <Stores title={`${day.stay!.name} 근처`} stores={stores} />}
         </>
       )}
+    </div>
+  )
+}
+
+/** 일정 사이 이동 수단 */
+function LegRow({ leg, top }: { leg: Leg; top?: number }) {
+  return (
+    <div className={`leg-row${top == null ? ' flow' : ''}`} style={top == null ? undefined : { top }}>
+      <span aria-hidden="true">{leg.icon}</span>
+      <span className="leg-text">{leg.text}</span>
     </div>
   )
 }
@@ -171,7 +185,7 @@ function StayRow({ kind, stay }: { kind: 'start' | 'end'; stay: { name: string; 
   )
 }
 
-function TimeBlocks({ events, now, currentId, onOpen }: { events: TripEvent[]; now?: Now; currentId?: string; onOpen: (e: TripEvent) => void }) {
+function TimeBlocks({ events, now, currentId, legs, onOpen }: { events: TripEvent[]; now?: Now; currentId?: string; legs: Map<string, Leg>; onOpen: (e: TripEvent) => void }) {
   if (events.length === 0) return null
   const startH = Math.floor(Math.min(...events.map((e) => toMin(e.start!))) / 60)
   const endH = Math.ceil(Math.max(...events.map(endOf)) / 60)
@@ -183,10 +197,11 @@ function TimeBlocks({ events, now, currentId, onOpen }: { events: TripEvent[]; n
   // 짧은 일정도 읽을 수 있게 최소 높이를 주고, 겹치면 아래로 살짝 밀어 낸다
   let bottom = -Infinity
   const layout = events.map((e) => {
-    const top = Math.max(y(toMin(e.start!)), bottom + 4)
-    const h = Math.max(y(endOf(e)) - top - 4, MIN_BLOCK)
+    const leg = legs.get(e.id)
+    const top = Math.max(y(toMin(e.start!)), leg && bottom === -Infinity ? LEG_H : bottom + 4 + (leg ? LEG_H : 0))
+    const h = Math.max(y(endOf(e)) - top - 4, e.kind === '이동' && e.move ? 76 : MIN_BLOCK)
     bottom = top + h
-    return { e, top, h }
+    return { e, top, h, leg }
   })
   const total = Math.max(height, bottom + 8)
 
@@ -197,6 +212,7 @@ function TimeBlocks({ events, now, currentId, onOpen }: { events: TripEvent[]; n
           <span>{String(h).padStart(2, '0')}</span>
         </div>
       ))}
+      {layout.map(({ e, top, leg }) => leg && <LegRow key={`leg-${e.id}`} leg={leg} top={top - LEG_H} />)}
       {layout.map(({ e, top, h }) => {
         const c = KIND_COLOR[e.kind]
         const dashed = e.mode === '자유' && !e.end
@@ -217,6 +233,7 @@ function TimeBlocks({ events, now, currentId, onOpen }: { events: TripEvent[]; n
               {e.info?.pay?.cash && <span className="cash-tag">현금만</span>}
             </span>
             <strong className="tb-title">{e.title}</strong>
+            {e.kind === '이동' && e.move && <span className="tb-sub tb-move">{moveText(e.move)}</span>}
             {roomy && e.info?.highlights && (
               <span className="tb-sub">{e.info.highlights.slice(0, 3).join(' · ')}</span>
             )}

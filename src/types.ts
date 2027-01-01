@@ -55,6 +55,8 @@ export interface TripEvent {
   place?: Place
   options?: Option[]
   move?: { by: string; duration?: string }
+  /** 일정표에 보일 이동 안내를 직접 적을 때 (가게가 정해지지 않았거나 자동 계산이 안 맞는 곳) */
+  leg?: string
   info?: {
     summary?: string
     highlights?: string[]
@@ -79,6 +81,8 @@ export interface Day {
   cover?: string
   /** 그날 밤 묵는 곳: 지도 동선의 도착점, 다음 날의 출발점 */
   stay?: { name: string; lat: number; lng: number }
+  /** 마지막 일정에서 숙소로 돌아가는 방법 */
+  home?: { by: string; duration?: string }
   events: TripEvent[]
 }
 

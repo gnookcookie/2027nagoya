@@ -37,7 +37,7 @@ export function km(a: { lat: number; lng: number }, b: { lat: number; lng: numbe
 const NEAR = 0.25 // km: 이보다 가까우면 같은 자리로 본다
 const WALK_MAX = 1.8 // km: 이동 정보가 없을 때 이보다 가까우면 걷기
 
-const modeOf = (by: string): Mode => (/렌터카|드라이브|자동차|택시/.test(by) ? 'car' : /도보|걸어/.test(by) ? 'walk' : 'transit')
+const modeOf = (by: string): Mode => (/렌터카|드라이브|자동차|택시/.test(by) ? 'car' : /지하철|JR|버스|메이테쓰/.test(by) ? 'transit' : /도보|걷기|걸어/.test(by) ? 'walk' : 'transit')
 /** '…출발'처럼 그 장소에서 떠나는 일정이면 이동 정보는 다음 구간 것 */
 const departs = (e: TripEvent) => /출발/.test(e.title) && !/→/.test(e.title)
 
@@ -89,7 +89,7 @@ export function buildRoute(day: Day, prev: Day | undefined, view: View, groupFro
   const last = stops[stops.length - 1]
   // 숙소에서 끝난 날만 빼고, 가까워도 숙소까지 그린다
   if (day.stay && last && km(last, day.stay) >= (last.event?.kind === '숙소' ? NEAR : 0.05)) {
-    link({ key: 'end', kind: 'end', title: day.stay.name, lat: day.stay.lat, lng: day.stay.lng }, pending)
+    link({ key: 'end', kind: 'end', title: day.stay.name, lat: day.stay.lat, lng: day.stay.lng }, pending ?? day.home)
   }
   return { stops, segments }
 }
