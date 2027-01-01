@@ -50,6 +50,8 @@ export interface TripEvent {
   early?: string[]
   /** 이 사람 화면에는 보이지 않는다 (이미 다른 날 온 사람의 입국 등) */
   skip?: string[]
+  /** who가 owner인 일정을 진욱과 함께하는 사람 */
+  also?: string[]
   place?: Place
   options?: Option[]
   move?: { by: string; duration?: string }

@@ -19,10 +19,12 @@ export function visibleDays(trip: Trip, me: string | null): Day[] {
     ...d,
     ...(view === 'group' && d.day < trip.groupFromDay ? d.early : {}),
     label: view === 'group' ? d.day - from + 1 : d.day,
-    events: d.events.filter((e: TripEvent) => {
-      if (view === 'owner') return true
-      if (d.day < trip.groupFromDay) return !!e.early?.includes(me!)
-      return e.who !== 'owner' && !(me && e.skip?.includes(me))
-    }),
+    events: d.events
+      .map((e: TripEvent) => (view === 'group' && me && e.also?.includes(me) ? { ...e, who: undefined } : e))
+      .filter((e: TripEvent) => {
+        if (view === 'owner') return true
+        if (d.day < trip.groupFromDay) return !!e.early?.includes(me!)
+        return e.who !== 'owner' && !(me && e.skip?.includes(me))
+      }),
   }))
 }

@@ -26,7 +26,7 @@ export function InfoTab({ info, flights, members, me, view, groupFromDay, hotelF
   const fromDay = view === 'group' ? groupFromDay : 1
   const hotels = info.hotels.filter((h) => h.fromDay >= (view === 'group' ? hotelFromDay : 1))
   const transports = info.transports.filter((t) => t.day >= fromDay && !(view === 'group' && t.title.includes('(본인)')))
-  const airport = view === 'owner' ? day9?.events.filter((e) => e.who === 'owner' && e.start) : undefined
+  const airport = day9?.events.filter((e) => e.who === 'owner' && e.start && (view === 'owner' || (!!me && e.also?.includes(me))))
 
   const copy = async (text: string, label: string) => toast((await copyText(text)) ? `${label} 복사했어요` : '복사하지 못했어요')
 
@@ -83,7 +83,7 @@ export function InfoTab({ info, flights, members, me, view, groupFromDay, hotelF
       </Fold>
 
       {airport && airport.length > 0 && (
-        <Fold title="9일차 공항 가는 길 (본인)" sum={`${airport[0].start} 출발 → ${airport.find((e) => /공항|센트레아/.test(e.place?.name ?? ''))?.start ?? ''} 공항`}>
+        <Fold title="1/28 공항 가는 길" sum={`${airport[0].start} 출발 → ${airport.find((e) => /공항|센트레아/.test(e.place?.name ?? ''))?.start ?? ''} 공항`}>
           <ol className="route">
             {airport.map((e) => (
               <li key={e.id}>

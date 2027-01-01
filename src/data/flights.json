@@ -120,6 +120,30 @@
       "dep": "19:55",
       "arr": "21:30",
       "confirmed": false
+    },
+    {
+      "member": "e",
+      "dir": "out",
+      "date": "2027-01-24",
+      "airline": "진에어",
+      "code": "LJ731",
+      "from": "부산 김해",
+      "to": "나고야 센트레아",
+      "dep": "08:40",
+      "arr": "10:10",
+      "confirmed": false
+    },
+    {
+      "member": "e",
+      "dir": "back",
+      "date": "2027-01-28",
+      "airline": "진에어",
+      "code": "LJ732",
+      "from": "나고야 센트레아",
+      "to": "부산 김해",
+      "dep": "11:25",
+      "arr": "12:55",
+      "confirmed": false
     }
   ]
 }
